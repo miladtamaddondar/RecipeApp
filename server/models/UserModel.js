@@ -1,0 +1,34 @@
+let mongoose = require('mongoose');
+
+let userSchema = new mongoose.Schema({
+    _id: {
+        type: mongoose.Schema.Types.ObjectId,
+        auto: true
+    },
+    username: {
+        type: String,
+        required: true,
+        minLength: 3,
+        maxLength: 50 
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true,
+        minLength: 5,
+        maxLength: 250,
+        match: /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+        // Regular expression pattern for validating email addresses.
+        // Pattern source: https://emailregex.com/index.html
+    },
+    password: {
+        type: String,
+        required: true,
+        minLength: 5,
+    },
+    profile_picture: {
+        src: {type: String},
+        placeholder: 'images/blank-profile-picture.png' // TODO: Test this path later in milestone 2: front-end
+    }
+});
+
