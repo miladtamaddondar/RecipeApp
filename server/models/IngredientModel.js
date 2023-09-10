@@ -10,7 +10,7 @@ let ingredientSchema = new mongoose.Schema({
         required: true,
     },
     unit_of_measurement: {
-        type: Number,
+        type: String,
         required: true,
         
     },
