@@ -10,10 +10,12 @@ const authorSchema = new mongoose.Schema({
         ref: 'User',
         required: true 
     },
-    published_recipes: {
-        // TODO: Needs to add a ref to Recipes model [Not implemented yet.] 
-    }
-
+    published_recipes: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Recipe'
+        }
+    ]
 });
 
 const Author = mongoose.model('Author', authorSchema);

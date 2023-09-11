@@ -29,8 +29,12 @@ let userSchema = new mongoose.Schema({
     profile_picture: {
         src: {type: String},
         placeholder: 'images/blank-profile-picture.png' // TODO: Test this path later in milestone 2: front-end
-    }
-    // TODO: Add a list of favorite recipes as an attribute after Recipe.js is implemented. 
+    },
+    favorite_recipes: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Recipe'
+        }
+    ]
 });
 
 let User = mongoose.model('User', userSchema);
