@@ -2,23 +2,48 @@
 
 const express = require('express');
 const mongoose = require('mongoose');
-const { User } = require('../models/UserModel.js');
+const { User, validateUser } = require('../models/UserModel.js');
 
 const router = express.Router();
 router.use(express.json());
 
 // HTTP Handlers
 
-router.get('/', (req, res) => {
-   // TODO
+router.get('/', async (req, res) => {
+    try{
+        let users = await User.find().select('-password');
+        return res.status(200).send(users);
+    } catch(err) {
+        res.status(500).send(err)
+    }
+    
 });
 
 router.get('/:id', (req, res) => {
     // TODO
 });
 
-router.post('/', (req, res) => {
-    // TODO
+router.post('/', async (req, res) => {
+    //?Ask a bout appropriate response code?
+    let { error } = validateUser(req.body);
+    if(error) return res.status(400).send({message: `Bad request: ${error.details[0].message}`})
+
+    let user = await User.findOne({email: req.body.email});
+
+    if(user) {
+        console.log(user);
+        return res.status(200).send({message: 'User with given email is already resigstered.'}); 
+    }
+
+    user = new User({
+        username: req.body.username,
+        email: req.body.email,
+        password: req.body.password,
+        profile_picture: req.body.profile_picture
+    })
+
+    let result = await user.save();
+    res.status(200).send(result);
 });
 
 router.put('/:id', (req, res) => {

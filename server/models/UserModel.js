@@ -1,4 +1,5 @@
-let mongoose = require('mongoose');
+const mongoose = require('mongoose');
+const Joi = require('joi');
 
 let userSchema = new mongoose.Schema({
     _id: {
@@ -27,8 +28,10 @@ let userSchema = new mongoose.Schema({
         minLength: 5,
     },
     profile_picture: {
-        src: {type: String},
-        placeholder: 'images/blank-profile-picture.png' // TODO: Test this path later in milestone 2: front-end
+        src: {
+            type: String,
+            default: './images/blank-profile-picture.png' // TODO: Test this path later in milestone 2: front-end
+        },
     },
     favorite_recipes: [{
         type: mongoose.Schema.Types.ObjectId,
@@ -37,6 +40,18 @@ let userSchema = new mongoose.Schema({
     ]
 });
 
+function validateUser(user) { // This function is for validation of incoming body request. (Based on joi module). 
+    const schema = Joi.object({
+        username: Joi.string().required().min(3).max(50),
+        email: Joi.string().required().min(5).max(50).email(),
+        password: Joi.string().required().min(5),
+        profile_picture: Joi.string()
+    })
+
+    return schema.validate(user);
+}
+
 let User = mongoose.model('User', userSchema);
 
+module.exports.validateUser = validateUser;
 module.exports.User = User;
