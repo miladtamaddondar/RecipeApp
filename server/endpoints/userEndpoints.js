@@ -52,8 +52,16 @@ router.post('/', async (req, res) => {
     res.status(200).send(result);
 });
 
-router.put('/:id', (req, res) => {
-    // TODO
+router.put('/:id', async (req, res) => {
+    let { error }  = validateUser(req.body);
+    if(error) return res.status(400).send({message: `Bad request: ${error.details[0].message}`});
+    // TODO:: implement encryption for password later (in case that user has changed).
+    if(!mongoose.isValidObjectId(req.params.id)) return res.status(404).send({message: 'User with given id was not found'});
+
+    let user = await User.findByIdAndUpdate(req.params.id, req.body, {new: true});
+
+    if(!user) return res.status(404).send({message: 'User with given id was not found.'});
+    res.status(200).send(user);
 });
 
 router.patch('/:id', (req, res) => {
