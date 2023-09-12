@@ -54,8 +54,12 @@ router.patch('/:id', (req, res) => {
     //TODO
 });
 
-router.delete('/:id', (req, res) => {
-    //TODO
+router.delete('/:id', async (req, res) => {
+
+    let result = await User.findByIdAndRemove(req.params.id);
+
+    if(!result) return res.status(404).send({message: 'User with given id was not fonud.'});
+    res.status(200).send(result);
 });
 
 // Exporting the router.
