@@ -64,8 +64,16 @@ router.put('/:id', async (req, res) => {
     res.status(200).send(user);
 });
 
-router.patch('/:id', (req, res) => {
-    //TODO
+router.patch('/:id', async (req, res) => {
+    if(!mongoose.isValidObjectId(req.params.id)) return res.status(404).send({message: 'User with given id was not found'});
+
+    let user = await User.findById(req.params.id);
+
+    if(!user) return res.status(404).send({message: 'user with given id was not found.'});
+    Object.assign(user, req.body);
+
+    user = await user.save();
+    res.status(200).send(user);
 });
 
 router.delete('/:id', async (req, res) => {
