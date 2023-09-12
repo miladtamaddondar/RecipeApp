@@ -12,6 +12,8 @@ router.use(express.json());
 
 // HTTP Handlers
 
+//TODO :: Implement error middlreware + try/catch wrapper[].
+
 router.get('/', async (req, res) => {
     try{
         let authors = await Author.find().populate({path: 'user', select: '-password'});
@@ -22,8 +24,13 @@ router.get('/', async (req, res) => {
     }
 });
 
-router.get('/:id', [validateObjectId], (req, res) => {
-    //TODO
+router.get('/:id', [validateObjectId], async (req, res) => {
+
+    let author = await Author.findById(req.params.id).populate({path: 'user', select: '-password'});
+
+    if(!author) return res.status(404).send({message: 'Author with given id was not found.'});
+    
+    res.status(200).send(author);
 });
 
 router.post('/', (req, res) => {
