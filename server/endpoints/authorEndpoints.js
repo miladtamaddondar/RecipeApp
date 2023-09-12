@@ -12,8 +12,14 @@ router.use(express.json());
 
 // HTTP Handlers
 
-router.get('/', (req, res) => {
-    //TODO
+router.get('/', async (req, res) => {
+    try{
+        let authors = await Author.find().populate({path: 'user', select: '-password'});
+    
+        res.status(200).send(authors);
+    } catch(err){
+        res.status(500).send({message: 'Something failed'});
+    }
 });
 
 router.get('/:id', [validateObjectId], (req, res) => {
