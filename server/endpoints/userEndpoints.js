@@ -8,7 +8,7 @@ const router = express.Router();
 router.use(express.json());
 
 // HTTP Handlers
-
+//TODO: Add middlewares for checking the valid ObjectId format in requests and try/catch block wrapper for handlers.
 router.get('/', async (req, res) => {
     try{
         let users = await User.find().select('-password');
@@ -19,8 +19,14 @@ router.get('/', async (req, res) => {
     
 });
 
-router.get('/:id', (req, res) => {
-    // TODO
+router.get('/:id', async (req, res) => {
+    if(!mongoose.isValidObjectId(req.params.id)) return res.status(404).send({message: 'User with given id was not found.'});
+
+    let user = await User.findById(req.params.id);
+    
+    if(!user) return res.status(404).send({message: 'User with given id was not found.'});
+    
+    res.status(200).send(user);
 });
 
 router.post('/', async (req, res) => {
@@ -55,7 +61,8 @@ router.patch('/:id', (req, res) => {
 });
 
 router.delete('/:id', async (req, res) => {
-
+    if(!mongoose.isValidObjectId(req.params.id)) return res.status(404).send({message: 'User with given id was not found.'});
+    
     let result = await User.findByIdAndRemove(req.params.id);
 
     if(!result) return res.status(404).send({message: 'User with given id was not fonud.'});
