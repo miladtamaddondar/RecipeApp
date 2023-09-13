@@ -56,12 +56,18 @@ router.patch('/:id', [validateObjectId], (req, res) => {
     //TODO
 });
 
-router.delete('/', (req, res) => {
-    //TODO
+router.delete('/', async (req, res) => {
+    let result = await Author.deleteMany({});
+
+    if(result.deletedCount === 0) return res.status(200).send({message: 'There is no document to delete.'});
+    res.status(200).send({message: `${result.deletedCount} documents deleted successfully.`});
 });
 
-router.delete('/:id', [validateObjectId], (req, res) => {{
-    //TODO
+router.delete('/:id', [validateObjectId], async (req, res) => {{
+    let result = await Author.findByIdAndRemove(req.params.id);
+
+    if(!result) return res.status(404).send({message: 'user with given id was not found.'});
+    res.status(200).send(result)
 }});
 
 
