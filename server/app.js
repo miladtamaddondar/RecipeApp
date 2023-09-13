@@ -4,9 +4,11 @@ let morgan = require('morgan');
 let path = require('path');
 let cors = require('cors');
 let history = require('connect-history-api-fallback');
+//Endpoints
+let users = require('./endpoints/userEndpoints.js');
 
 // Variables
-let mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/animalDevelopmentDB';
+let mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1/animalDevelopmentDB';
 let port = process.env.PORT || 3000;
 
 // Connect to MongoDB
@@ -29,6 +31,8 @@ app.use(morgan('dev'));
 // Enable cross-origin resource sharing for frontend must be registered before api
 app.options('*', cors());
 app.use(cors());
+// Use endpoints.
+app.use('/users', users);
 
 // Import routes
 app.get('/api', function(req, res) {
