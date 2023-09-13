@@ -3,6 +3,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const { User, validateUser } = require('../models/UserModel.js');
+const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
 
 const router = express.Router();
 router.use(express.json());
@@ -19,8 +20,7 @@ router.get('/', async (req, res) => {
     
 });
 
-router.get('/:id', async (req, res) => {
-    if(!mongoose.isValidObjectId(req.params.id)) return res.status(404).send({message: 'User with given id was not found.'});
+router.get('/:id', [validateObjectId], async (req, res) => {
 
     let user = await User.findById(req.params.id);
     
@@ -52,11 +52,10 @@ router.post('/', async (req, res) => {
     res.status(200).send(result);
 });
 
-router.put('/:id', async (req, res) => {
+router.put('/:id', [validateObjectId], async (req, res) => {
     let { error }  = validateUser(req.body);
     if(error) return res.status(400).send({message: `Bad request: ${error.details[0].message}`});
     // TODO:: implement encryption for password later (in case that user has changed).
-    if(!mongoose.isValidObjectId(req.params.id)) return res.status(404).send({message: 'User with given id was not found'});
 
     let user = await User.findByIdAndUpdate(req.params.id, req.body, {new: true});
 
@@ -64,9 +63,7 @@ router.put('/:id', async (req, res) => {
     res.status(200).send(user);
 });
 
-router.patch('/:id', async (req, res) => {
-    if(!mongoose.isValidObjectId(req.params.id)) return res.status(404).send({message: 'User with given id was not found'});
-
+router.patch('/:id', [validateObjectId], async (req, res) => {
     let user = await User.findById(req.params.id);
 
     if(!user) return res.status(404).send({message: 'user with given id was not found.'});
@@ -76,9 +73,7 @@ router.patch('/:id', async (req, res) => {
     res.status(200).send(user);
 });
 
-router.delete('/:id', async (req, res) => {
-    if(!mongoose.isValidObjectId(req.params.id)) return res.status(404).send({message: 'User with given id was not found.'});
-    
+router.delete('/:id', [validateObjectId], async (req, res) => {    
     let result = await User.findByIdAndRemove(req.params.id);
 
     if(!result) return res.status(404).send({message: 'User with given id was not fonud.'});
