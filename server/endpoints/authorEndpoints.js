@@ -1,11 +1,8 @@
-'use strict'
-
-const mongoose = require("mongoose");
+'use strict' 
 const express = require('express');
 const { Author } = require('../models/AuthorModel.js');
 const { User } = require('../models/UserModel.js');
 const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
-const { route } = require("./userEndpoints.js");
 
 const router = express.Router();
 router.use(express.json());
@@ -33,8 +30,22 @@ router.get('/:id', [validateObjectId], async (req, res) => {
     res.status(200).send(author);
 });
 
-router.post('/', (req, res) => {
-    //TODO
+router.post('/', async (req, res) => {
+    
+    let user = await User.findOne({email: req.body.email});
+    if(!user) return res.status(404).send({message: "No user was found with given email."});
+
+    let author = await Author.findOne({email: req.body.email});
+    if(author) return res.status(409).send({message: "Author with given email already exists."});
+
+    let newAuthor = new Author({
+        user: user._id,
+        email: req.body.email,
+        published_recipes: []
+    });
+
+    let result = await newAuthor.save();
+    res.status(200).send(result);
 });
 
 router.put('/:id', [validateObjectId], (req, res) => {
