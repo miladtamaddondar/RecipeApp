@@ -1,8 +1,9 @@
-'use strict' 
+'use strict';
 const express = require('express');
 const { Author } = require('../models/AuthorModel.js');
 const { User } = require('../models/UserModel.js');
 const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
+const { Recipe } = require('../models/RecipeModel.js');
 
 const router = express.Router();
 router.use(express.json());
@@ -48,12 +49,20 @@ router.post('/', async (req, res) => {
     res.status(200).send(result);
 });
 
-router.put('/:id', [validateObjectId], (req, res) => {
-    //TODO
-});
+// The only reason for author docs to update on their own is to add a new recipe or edit one of 
+// the previous ones.
+router.patch('/:id', [validateObjectId], async (req, res) => {
+    
+    let author = await Author.findById(req.params.id);
+    if(!author) return res.status(404).send({message: 'No author was not found with given id.'});
 
-router.patch('/:id', [validateObjectId], (req, res) => {
-    //TODO
+    //TODO: Add validation for incoming recipe object.
+    let newRecipe = new Recipe(req.body.recipe) // This should be a reipe object as defined in recipe schema.
+    let recipeRes = await newRecipe.save();
+
+    author.published_recipes.push(recipeRes);
+    let authorResult = await author.save();
+    res.status(200).send(authorResult);
 });
 
 router.delete('/', async (req, res) => {

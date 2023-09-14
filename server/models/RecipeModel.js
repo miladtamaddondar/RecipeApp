@@ -44,13 +44,16 @@ nutrition_information : {
     required : true,
 },
 pictures : [pictureSchema], // here now there is an array of pictures 
-list_of_ingredients : [{ 
-    type: mongoose.Schema.Types.ObjectId,
-    quantity : Number,
-    ref : 'Ingredient',
-    required : true,
-    
-}],
+list_of_ingredients : [
+    {
+        ingredient: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Ingredient",
+            required: true
+        },
+        quantity: {type: Number, required: true}
+    }
+],
 ratings: [ratingSchema], 
 
 });
