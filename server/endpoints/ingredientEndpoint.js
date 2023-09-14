@@ -51,14 +51,13 @@ router.patch('/:id', [validateObjectId], async (req, res) => {
 });
 
 router.delete('/:id', [validateObjectId], async (req, res) => {    
-    try {
-        const result = await Ingredient.findByIdAndRemove(req.params.id);
+    
+        let result = await Ingredient.findByIdAndRemove(req.params.id);
 
         if (!result) return res.status(404).send({ message: 'Ingredient with given id was not found.' });
+        
         res.status(200).send(result);
-    } catch (err) {
-        res.status(500).send(err);
-    }
+    
 });
 
 
