@@ -8,7 +8,7 @@ router.use((json));
 
 
 //needs a wrapper
-router.get ('/', async , (req, res) => {
+router.get ('/', (req, res) => {
     try{
         res.status(200).res.send(Recipe);
     }
@@ -19,7 +19,7 @@ router.get ('/', async , (req, res) => {
 
 router.get ('/:id', [validateObjectId], async (req, res) => {
     
-    let Recipe = await Recipe.findById(req.params.res)
+    let recipe = await Recipe.findById(req.params.id)
    
     if (!recipe) res.status(404).res.send({message : 'the recipe with the given id was not found. '});
     
@@ -34,7 +34,7 @@ router.post('/', async (req,res)=> {
 
 router.put('/:id',  [validateObjectId], async (req,res)=> {
 
-let result = await Recipe.findByIdAndUpdate(req.params.res)
+let result = await Recipe.findByIdAndUpdate(req.params.id)
 
 if(!result) res.satus(404).res.send({message : 'the recipe with the given id was not found'});
 
@@ -45,7 +45,7 @@ res.status(200).send(result);
 
 router.patch('/:id', [validateObjectId], async (req,res)=> {
 
-    let recipe = await Recipe.findById(req.params.res)
+    let recipe = await Recipe.findById(req.params.id)
     
     if(!recipe) res.status(404).res.send({message : 'the recipe with the given id was not found'})
     Object.assign(recipe, req.body);
@@ -58,11 +58,11 @@ router.patch('/:id', [validateObjectId], async (req,res)=> {
 
 router.delete('/:id', [validateObjectId], async (req,res)=>{
 
-    let result = await Recipe.findByIdAndRemove(req,params,res)
+    let result = await Recipe.findByIdAndRemove(req,params.id)
 
     if(!result) res.status(404).send({message: 'the recipe with the given id was not found'})
 
-    res.status(200).send(Recipe);
+    res.status(200).send(result);
 
 });
 
