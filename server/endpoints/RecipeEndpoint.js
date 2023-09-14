@@ -1,16 +1,15 @@
 const express = require('express');
 const { Recipe } = require('../models/RecipeModel.js');
 const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
-const { json } = require('body-parser');
 
 const router = express.Router();
-router.use((json));
-
+router.use(express.json());
 
 //needs a wrapper
-router.get ('/', (req, res) => {
+router.get ('/', async (req, res) => {
     try{
-        res.status(200).res.send(Recipe);
+        let recipes = await Recipe.find();
+        res.status(200).send(recipes); 
     }
     catch{
         res.status(500).res.send(err);
@@ -28,9 +27,8 @@ router.get ('/:id', [validateObjectId], async (req, res) => {
 });
 
 router.post('/', async (req,res)=> {
-
+    //TODO
 });
-
 
 router.put('/:id',  [validateObjectId], async (req,res)=> {
 
@@ -41,7 +39,6 @@ if(!result) res.satus(404).res.send({message : 'the recipe with the given id was
 res.status(200).send(result);
 
 });
-
 
 router.patch('/:id', [validateObjectId], async (req,res)=> {
 
@@ -67,4 +64,4 @@ router.delete('/:id', [validateObjectId], async (req,res)=>{
 });
 
 
-module.exports = express;
+module.exports = router;
