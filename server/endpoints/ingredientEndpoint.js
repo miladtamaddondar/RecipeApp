@@ -7,7 +7,8 @@ router.use(express.json());
 
 router.get('/', async (req, res) => {
     try{
-        res.status(200).send(Ingredient);
+        let ingredients = await Ingredient.find();
+        return res.status(200).send(ingredients);
     } catch(err) {
         res.status(500).send(err)
     }
@@ -24,7 +25,19 @@ router.get('/:id', [validateObjectId], async (req, res) => {
 });
 
 router.post('/', async (req, res) => {
-   // to be implemented
+    let { error } = validateIngredient(req.body);
+    if(error) return res.status(400).send({message: 'Invalid body request for posting an ingredient.'});
+
+    let ingredient = await Ingredient.findOne({name: req.body.name});
+    if(ingredient) return res.status(409).json({ message: "Ingredient with the same name already exists." });
+
+    ingredient = new Ingredient({
+        name: req.body.name,
+        unit_of_measurement: req.body.unit_of_measurement
+    });
+
+    let result = await ingredient.save();
+    return res.status(200).send(result);
 });
 
 router.put('/:id', [validateObjectId], async (req, res) => {
