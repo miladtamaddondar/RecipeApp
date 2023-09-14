@@ -1,6 +1,7 @@
 const express = require('express');
-const { Recipe } = require('../models/RecipeModel.js');
+const { Recipe, validateRecipe } = require('../models/RecipeModel.js');
 const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
+const { Ingredient } = require('../models/IngredientModel.js');
 
 const router = express.Router();
 router.use(express.json());
@@ -26,11 +27,35 @@ router.get ('/:id', [validateObjectId], async (req, res) => {
 
 });
 
-router.post('/', async (req,res)=> {
-    //TODO
+router.post('/', async (req, res)=> {
+    let { error } = validateRecipe(req.body);
+    if(error) return res.status(400).send({message: `Bad request ${error.details[0].message}.`});
+
+
+    let ingredients = await req.body.list_of_ingredients.map(async (ing) => {
+        let ingredientName = ing.ingredient.toString();
+        
+        let ingredient = await Ingredient.findOne({name: ingredientName});
+
+        if(ingredient){
+            return {ingredient: ingredient._id, quantity: parseFloat(ing.quantity)}
+        }else{
+            return res.status(400).send({message: `Bad requiest - Invalid ingredient: ${ingredientName}`});
+        }
+    });
+
+    // We are forced to use Promise.all so we can make sure all the promises are resolved.
+    ingredients = await Promise.all(ingredients);
+
+    let newRecipe = new Recipe(req.body);
+    newRecipe.list_of_ingredients = ingredients;
+    
+    let result = await newRecipe.save();
+
+    res.status(200).send(result);
 });
 
-router.put('/:id',  [validateObjectId], async (req,res)=> {
+router.put('/:id', [validateObjectId], async (req, res)=> {
 
 let result = await Recipe.findByIdAndUpdate(req.params.id)
 
@@ -40,7 +65,7 @@ res.status(200).send(result);
 
 });
 
-router.patch('/:id', [validateObjectId], async (req,res)=> {
+router.patch('/:id', [validateObjectId], async (req, res)=> {
 
     let recipe = await Recipe.findById(req.params.id)
     
@@ -55,7 +80,7 @@ router.patch('/:id', [validateObjectId], async (req,res)=> {
 
 router.delete('/:id', [validateObjectId], async (req,res)=>{
 
-    let result = await Recipe.findByIdAndRemove(req,params.id)
+    let result = await Recipe.findByIdAndRemove(req.params.id)
 
     if(!result) res.status(404).send({message: 'the recipe with the given id was not found'})
 
