@@ -43,7 +43,7 @@ nutrition_information : {
     type : String,
     required : true,
 },
-pictures : [pictureSchema], // here now there is an array of pictures 
+pictures : [pictureSchema], // there is an array of pictures 
 list_of_ingredients : [{ 
     type: mongoose.Schema.Types.ObjectId,
     quantity : Number,

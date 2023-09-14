@@ -7,7 +7,7 @@ router.use(express.json());
 
 router.get('/', async (req, res) => {
     try{
-        return res.status(200).send(Ingredient);
+        res.status(200).send(Ingredient);
     } catch(err) {
         res.status(500).send(err)
     }
