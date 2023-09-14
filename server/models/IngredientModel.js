@@ -9,6 +9,7 @@ let ingredientSchema = new mongoose.Schema({
     name: {
         type: String,
         required: true,
+        unique: true
     },
     unit_of_measurement: {
         type: String,
@@ -17,13 +18,13 @@ let ingredientSchema = new mongoose.Schema({
     },
 });
 
-function validateIngredient (ing){
-    const Schema = Joi.Object({
-        name : Joi.String().required(),
-        unit_of_measurement : Joi.String.required()
+function validateIngredient (body){
+    const Schema = Joi.object({
+        name : Joi.string().required(),
+        unit_of_measurement : Joi.string().required()
     })
 
-    return Schema.valildate(ing)
+    return Schema.validate(body);
 }
 let Ingredient = mongoose.model('Ingredient', ingredientSchema);
 
