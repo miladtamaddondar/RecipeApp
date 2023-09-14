@@ -7,6 +7,8 @@ let history = require('connect-history-api-fallback');
 //Endpoints
 let users = require('./endpoints/userEndpoints.js');
 let ingredients = require('./endpoints/ingredientEndpoint.js');
+let authors = require('./endpoints/authorEndpoints.js');
+let recipes = require('./endpoints/RecipeEndpoint.js');
 
 // Variables
 let mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1/animalDevelopmentDB';
@@ -35,6 +37,8 @@ app.use(cors());
 // Use endpoints.
 app.use('/users', users);
 app.use('/ingredients', ingredients);
+app.use('/recipes', recipes);
+app.use('/authors', authors);
 
 // Import routes
 app.get('/api', function(req, res) {
