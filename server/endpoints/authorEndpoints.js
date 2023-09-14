@@ -31,6 +31,27 @@ router.get('/:id', [validateObjectId], async (req, res) => {
     res.status(200).send(author);
 });
 
+router.get('/:id/published_recipes', [validateObjectId], async (req, res) => {
+    let author = await Author.findById(req.params.id).populate({path: 'user', select: '-password'})
+    .populate({path: 'published_recipes'});
+    if(!author) return res.status(404).send({message: 'Author with given id was not found.'});
+    
+    res.status(200).send(author.published_recipes);
+});
+
+router.get('/:id/published_recipes/:recipe_id', async (req, res) => {
+    let author = await Author.findById(req.params.id).populate({path: 'user', select: '-password'})
+    .populate({path: 'published_recipes'});
+    if(!author) return res.status(404).send({message: 'Author with given id was not found.'});
+
+    let recipe = author.published_recipes.find((published_recipe) => {
+        return (published_recipe._id.toString() === req.params.recipe_id);
+    })
+
+    if (!recipe) return res.status(404).send({message: "No recipe was found in author's published recipes"})
+    res.status(200).send(recipe);
+});
+
 router.post('/', async (req, res) => {
     
     let user = await User.findOne({email: req.body.email});
