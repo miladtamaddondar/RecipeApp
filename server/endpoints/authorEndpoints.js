@@ -1,0 +1,105 @@
+'use strict';
+const express = require('express');
+const { Author } = require('../models/AuthorModel.js');
+const { User } = require('../models/UserModel.js');
+const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
+const { Recipe } = require('../models/RecipeModel.js');
+
+const router = express.Router();
+router.use(express.json());
+
+// HTTP Handlers
+
+//TODO :: Implement error middlreware + try/catch wrapper[].
+
+router.get('/', async (req, res) => {
+    try{
+        let authors = await Author.find().populate({path: 'user', select: '-password'});
+    
+        res.status(200).send(authors);
+    } catch(err){
+        res.status(500).send({message: 'Something failed'});
+    }
+});
+
+router.get('/:id', [validateObjectId], async (req, res) => {
+
+    let author = await Author.findById(req.params.id).populate({path: 'user', select: '-password'});
+
+    if(!author) return res.status(404).send({message: 'Author with given id was not found.'});
+    
+    res.status(200).send(author);
+});
+
+router.get('/:id/published_recipes', [validateObjectId], async (req, res) => {
+    let author = await Author.findById(req.params.id).populate({path: 'user', select: '-password'})
+    .populate({path: 'published_recipes'});
+    if(!author) return res.status(404).send({message: 'Author with given id was not found.'});
+    
+    res.status(200).send(author.published_recipes);
+});
+
+router.get('/:id/published_recipes/:recipe_id', async (req, res) => {
+    let author = await Author.findById(req.params.id).populate({path: 'user', select: '-password'})
+    .populate({path: 'published_recipes'});
+    if(!author) return res.status(404).send({message: 'Author with given id was not found.'});
+
+    let recipe = author.published_recipes.find((published_recipe) => {
+        return (published_recipe._id.toString() === req.params.recipe_id);
+    })
+
+    if (!recipe) return res.status(404).send({message: "No recipe was found in author's published recipes"})
+    res.status(200).send(recipe);
+});
+
+router.post('/', async (req, res) => {
+    
+    let user = await User.findOne({email: req.body.email});
+    if(!user) return res.status(404).send({message: "No user was found with given email."});
+
+    let author = await Author.findOne({email: req.body.email});
+    if(author) return res.status(409).send({message: "Author with given email already exists."});
+
+    let newAuthor = new Author({
+        user: user._id,
+        email: req.body.email,
+        published_recipes: []
+    });
+
+    let result = await newAuthor.save();
+    res.status(200).send(result);
+});
+
+// The only reason for author docs to update on their own is to add a new recipe or edit one of 
+// the previous ones.
+router.patch('/:id', [validateObjectId], async (req, res) => {
+    
+    let author = await Author.findById(req.params.id);
+    if(!author) return res.status(404).send({message: 'No author was not found with given id.'});
+
+    //TODO: Add validation for incoming recipe object.
+    let newRecipe = new Recipe(req.body.recipe) // This should be a reipe object as defined in recipe schema.
+    let recipeRes = await newRecipe.save();
+
+    author.published_recipes.push(recipeRes);
+    let authorResult = await author.save();
+    res.status(200).send(authorResult);
+});
+
+router.delete('/', async (req, res) => {
+    let result = await Author.deleteMany({});
+
+    if(result.deletedCount === 0) return res.status(200).send({message: 'There is no document to delete.'});
+    res.status(200).send({message: `${result.deletedCount} documents deleted successfully.`});
+});
+
+router.delete('/:id', [validateObjectId], async (req, res) => {{
+    let result = await Author.findByIdAndRemove(req.params.id);
+
+    if(!result) return res.status(404).send({message: 'user with given id was not found.'});
+    res.status(200).send(result)
+}});
+
+
+// Exporting the router object.
+module.exports = router;
