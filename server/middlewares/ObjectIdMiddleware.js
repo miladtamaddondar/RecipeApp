@@ -6,7 +6,7 @@ function validateObjectId (req, res, next) {
     if(mongoose.isValidObjectId(id)){
         next();
     } else {
-        res.status(404).send({message: 'Invaild given id.'});
+        res.status(400).send({message: 'Invaild given id.'});
     }
 }
 

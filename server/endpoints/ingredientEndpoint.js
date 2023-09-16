@@ -37,7 +37,7 @@ router.post('/', async (req, res) => {
     });
 
     let result = await ingredient.save();
-    return res.status(200).send(result);
+    return res.status(201).send(result);
 });
 
 router.put('/:id', [validateObjectId], async (req, res) => {
