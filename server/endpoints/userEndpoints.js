@@ -49,7 +49,7 @@ router.post('/', async (req, res) => {
     })
 
     let result = await user.save();
-    res.status(200).send(result);
+    res.status(201).send(result);
 });
 
 router.put('/:id', [validateObjectId], async (req, res) => {
