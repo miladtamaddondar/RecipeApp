@@ -11,7 +11,7 @@ let authors = require('./endpoints/authorEndpoints.js');
 let recipes = require('./endpoints/RecipeEndpoint.js');
 
 // Variables
-let mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1/animalDevelopmentDB';
+let mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/animalDevelopmentDB-test';
 let port = process.env.PORT || 3000;
 
 // Connect to MongoDB
