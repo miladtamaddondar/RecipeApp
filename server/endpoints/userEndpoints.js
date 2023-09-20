@@ -4,6 +4,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const { User, validateUser } = require('../models/UserModel.js');
 const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
+const bcrypt = require('bcrypt');
 
 const router = express.Router();
 router.use(express.json());
@@ -41,10 +42,12 @@ router.post('/', async (req, res) => {
         return res.status(200).send({message: 'User with given email is already resigstered.'}); 
     }
 
+    let hashed = await bcrypt.hash(req.body.password, 10);
+
     user = new User({
         username: req.body.username,
         email: req.body.email,
-        password: req.body.password,
+        password: hashed,
         profile_picture: req.body.profile_picture
     })
 
