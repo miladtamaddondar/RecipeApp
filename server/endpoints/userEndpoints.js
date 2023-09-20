@@ -58,7 +58,11 @@ router.post('/', async (req, res) => {
 router.put('/:id', [validateObjectId], async (req, res) => {
     let { error }  = validateUser(req.body);
     if(error) return res.status(400).send({message: `Bad request: ${error.details[0].message}`});
-    // TODO:: implement encryption for password later (in case that user has changed).
+    
+    if(req.body.password) {
+        const hashed = await bcrypt.hash(req.body.password, 10);
+        req.body.password = hashed;
+    }
 
     let user = await User.findByIdAndUpdate(req.params.id, req.body, {new: true});
 
