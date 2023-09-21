@@ -67,7 +67,7 @@ router.post('/', async (req, res) => {
     });
 
     let result = await newAuthor.save();
-    res.status(200).send(result);
+    res.status(201).send(result);
 });
 
 // The only reason for author docs to update on their own is to add a new recipe or edit one of 
