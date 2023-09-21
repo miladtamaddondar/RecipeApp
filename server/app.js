@@ -9,6 +9,7 @@ let users = require('./endpoints/userEndpoints.js');
 let ingredients = require('./endpoints/ingredientEndpoint.js');
 let authors = require('./endpoints/authorEndpoints.js');
 let recipes = require('./endpoints/RecipeEndpoint.js');
+let login = require('./endpoints/login.js');
 
 // Variables
 let mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/animalDevelopmentDB-test';
@@ -39,7 +40,7 @@ app.use('/users', users);
 app.use('/ingredients', ingredients);
 app.use('/recipes', recipes);
 app.use('/authors', authors);
-
+app.use('/login', login);
 // Import routes
 app.get('/api', function(req, res) {
     res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});

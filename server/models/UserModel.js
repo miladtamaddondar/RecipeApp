@@ -1,5 +1,7 @@
 const mongoose = require('mongoose');
 const Joi = require('joi');
+const jwt = require('jsonwebtoken');
+require('dotenv').config({path: 'config/.env'})
 
 let userSchema = new mongoose.Schema({
     _id: {
@@ -39,6 +41,11 @@ let userSchema = new mongoose.Schema({
         }
     ]
 });
+
+userSchema.methods.signJWT =  async function() {
+    let token = jwt.sign({_id: this._id, email: this.email}, process.env.JWT_SECRET, {expiresIn: '8h'});
+    return token;
+}
 
 function validateUser(user) { // This function is for validation of incoming body request. (Based on joi module). 
     const schema = Joi.object({
