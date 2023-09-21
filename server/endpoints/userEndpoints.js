@@ -4,6 +4,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const { User, validateUser } = require('../models/UserModel.js');
 const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
+const bcrypt = require('bcrypt');
 
 const router = express.Router();
 router.use(express.json());
@@ -41,10 +42,12 @@ router.post('/', async (req, res) => {
         return res.status(200).send({message: 'User with given email is already resigstered.'}); 
     }
 
+    let hashed = await bcrypt.hash(req.body.password, 10);
+
     user = new User({
         username: req.body.username,
         email: req.body.email,
-        password: req.body.password,
+        password: hashed,
         profile_picture: req.body.profile_picture
     })
 
@@ -55,7 +58,11 @@ router.post('/', async (req, res) => {
 router.put('/:id', [validateObjectId], async (req, res) => {
     let { error }  = validateUser(req.body);
     if(error) return res.status(400).send({message: `Bad request: ${error.details[0].message}`});
-    // TODO:: implement encryption for password later (in case that user has changed).
+    
+    if(req.body.password) {
+        const hashed = await bcrypt.hash(req.body.password, 10);
+        req.body.password = hashed;
+    }
 
     let user = await User.findByIdAndUpdate(req.params.id, req.body, {new: true});
 
@@ -68,6 +75,11 @@ router.patch('/:id', [validateObjectId], async (req, res) => {
 
     if(!user) return res.status(404).send({message: 'user with given id was not found.'});
     Object.assign(user, req.body);
+
+    if(req.body.password) {
+        let hashed = await bcrypt.hash(req.body.password, 10);
+        user.password = hashed;
+    }
 
     user = await user.save();
     res.status(200).send(user);
