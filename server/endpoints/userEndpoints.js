@@ -76,6 +76,11 @@ router.patch('/:id', [validateObjectId], async (req, res) => {
     if(!user) return res.status(404).send({message: 'user with given id was not found.'});
     Object.assign(user, req.body);
 
+    if(req.body.password) {
+        let hashed = await bcrypt.hash(req.body.password, 10);
+        user.password = hashed;
+    }
+
     user = await user.save();
     res.status(200).send(user);
 });
