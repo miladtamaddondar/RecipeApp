@@ -2,12 +2,13 @@ const express = require('express');
 const { Recipe, validateRecipe } = require('../models/RecipeModel.js');
 const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
 const { Ingredient } = require('../models/IngredientModel.js');
+const asyncWrapper = require('../middlewares/trycatchWrapper.js');
 
 const router = express.Router();
 router.use(express.json());
 
 //needs a wrapper
-router.get ('/', async (req, res) => {
+router.get ('/', asyncWrapper(async (req, res) => {
     try{
         let recipes = await Recipe.find();
         res.status(200).send(recipes); 
@@ -15,9 +16,9 @@ router.get ('/', async (req, res) => {
     catch{
         res.status(500).res.send(err);
     }
-});
+}));
 
-router.get ('/:id', [validateObjectId], async (req, res) => {
+router.get ('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
     
     let recipe = await Recipe.findById(req.params.id)
    
@@ -25,9 +26,9 @@ router.get ('/:id', [validateObjectId], async (req, res) => {
     
     res.status(200).send(recipe);
 
-});
+}));
 
-router.post('/', async (req, res)=> {
+router.post('/', asyncWrapper(async (req, res)=> {
     let { error } = validateRecipe(req.body);
     if(error) return res.status(400).send({message: `Bad request ${error.details[0].message}.`});
 
@@ -53,9 +54,9 @@ router.post('/', async (req, res)=> {
     let result = await newRecipe.save();
 
     res.status(200).send(result);
-});
+}));
 
-router.put('/:id', [validateObjectId], async (req, res)=> {
+router.put('/:id', [validateObjectId], asyncWrapper(async (req, res)=> {
 
 let result = await Recipe.findByIdAndUpdate(req.params.id)
 
@@ -63,9 +64,9 @@ if(!result) res.satus(404).res.send({message : 'the recipe with the given id was
 
 res.status(200).send(result);
 
-});
+}));
 
-router.patch('/:id', [validateObjectId], async (req, res)=> {
+router.patch('/:id', [validateObjectId], asyncWrapper(async (req, res)=> {
 
     let recipe = await Recipe.findById(req.params.id)
     
@@ -75,10 +76,10 @@ router.patch('/:id', [validateObjectId], async (req, res)=> {
     recipe = await recipe.save();
     res.status(200).send(recipe);
 
-});
+}));
 
 
-router.delete('/:id', [validateObjectId], async (req,res)=>{
+router.delete('/:id', [validateObjectId], asyncWrapper(async (req,res)=>{
 
     let result = await Recipe.findByIdAndRemove(req.params.id)
 
@@ -86,7 +87,7 @@ router.delete('/:id', [validateObjectId], async (req,res)=>{
 
     res.status(200).send(result);
 
-});
+}));
 
 
 module.exports = router;
