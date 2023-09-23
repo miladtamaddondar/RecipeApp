@@ -2,8 +2,8 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
-const { User } = require('../models/UserModel.js');
-const asyncWrapper = require('../middlewares/trycatchWrapper.js');
+const { User } = require('../../models/UserModel.js');
+const asyncWrapper = require('../../middlewares/trycatchWrapper.js');
 
 const router = express.Router();
 

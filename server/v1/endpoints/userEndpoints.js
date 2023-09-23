@@ -2,10 +2,10 @@
 
 const express = require('express');
 const mongoose = require('mongoose');
-const { User, validateUser } = require('../models/UserModel.js');
-const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
+const { User, validateUser } = require('../../models/UserModel.js');
+const { validateObjectId } = require('../../middlewares/ObjectIdMiddleware.js');
 const bcrypt = require('bcrypt');
-const asyncWrapper = require('../middlewares/trycatchWrapper.js');
+const asyncWrapper = require('../../middlewares/trycatchWrapper.js');
 const router = express.Router();
 router.use(express.json());
 

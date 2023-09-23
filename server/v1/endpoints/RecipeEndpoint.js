@@ -1,8 +1,8 @@
 const express = require('express');
-const { Recipe, validateRecipe } = require('../models/RecipeModel.js');
-const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
-const { Ingredient } = require('../models/IngredientModel.js');
-const asyncWrapper = require('../middlewares/trycatchWrapper.js');
+const { Recipe, validateRecipe } = require('../../models/RecipeModel.js');
+const { validateObjectId } = require('../../middlewares/ObjectIdMiddleware.js');
+const { Ingredient } = require('../../models/IngredientModel.js');
+const asyncWrapper = require('../../middlewares/trycatchWrapper.js');
 
 const router = express.Router();
 router.use(express.json());

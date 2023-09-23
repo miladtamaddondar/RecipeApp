@@ -1,11 +1,11 @@
 'use strict';
 const express = require('express');
-const { Author } = require('../models/AuthorModel.js');
-const { User } = require('../models/UserModel.js');
-const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
-const { Recipe } = require('../models/RecipeModel.js');
-const { Ingredient } = require('../models/IngredientModel.js');
-const asyncWrapper = require('../middlewares/trycatchWrapper.js');
+const { Author } = require('../../models/AuthorModel.js');
+const { User } = require('../../models/UserModel.js');
+const { validateObjectId } = require('../../middlewares/ObjectIdMiddleware.js');
+const { Recipe } = require('../../models/RecipeModel.js');
+const { Ingredient } = require('../../models/IngredientModel.js');
+const asyncWrapper = require('../../middlewares/trycatchWrapper.js');
 
 const router = express.Router();
 router.use(express.json());
