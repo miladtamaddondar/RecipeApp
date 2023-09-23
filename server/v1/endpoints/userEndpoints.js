@@ -21,13 +21,33 @@ router.get('/', asyncWrapper(async (req, res) => {
     
 }));
 
+router.get('/:id/favorite_recipes', [validateObjectId], asyncWrapper(async (req,res) =>{
+
+    let user = await User.findById(req.params.id);
+
+    if (!user) return res.status(404).send({message: 'User with given id was not found'});
+    
+  //if (!user.favorite_recipes) return res.status (200).send({message : 'user with given id has no favorite recipes'});
+    
+    res.status(200).send(user.favorite_recipes);
+
+}))
+
+
 router.get('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
 
     let user = await User.findById(req.params.id);
     
     if(!user) return res.status(404).send({message: 'User with given id was not found.'});
+
+    const userWithLinks = {
+        _id: user.id,
+        username : user.username,
+        email : user.email,
+        favorite_recipes : `/users/${user._id}/favorite_recipes`,
+    }
     
-    res.status(200).send(user);
+    res.status(200).send(userWithLinks);
 }));
 
 router.post('/',  asyncWrapper(async (req, res) => {
