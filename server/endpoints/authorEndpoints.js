@@ -4,6 +4,7 @@ const { Author } = require('../models/AuthorModel.js');
 const { User } = require('../models/UserModel.js');
 const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
 const { Recipe } = require('../models/RecipeModel.js');
+const { Ingredient } = require('../models/IngredientModel.js');
 
 const router = express.Router();
 router.use(express.json());
@@ -50,6 +51,54 @@ router.get('/:id/published_recipes/:recipe_id', async (req, res) => {
 
     if (!recipe) return res.status(404).send({message: "No recipe was found in author's published recipes"})
     res.status(200).send(recipe);
+});
+
+router.post('/:id/published_recipes', async (req, res) => {
+
+    let author = await Author.findById(req.params.id);
+    if(!author) return res.status(404).send({message: 'Author with given id was not found.'});
+
+    let ingredients = await req.body.list_of_ingredients.map(async (ing) => {
+        let ingredientName = ing.ingredient.toString();
+        
+        let ingredient = await Ingredient.findOne({name: ingredientName});
+
+        if(ingredient){
+            return {ingredient: ingredient._id, quantity: parseFloat(ing.quantity)}
+        }else{
+            return res.status(400).send({message: `Bad requiest - Invalid ingredient: ${ingredientName}`});
+        }
+    });
+
+    ingredients = await Promise.all(ingredients);
+
+    let newRecipe = new Recipe(req.body);
+    newRecipe.list_of_ingredients = ingredients;
+    author.published_recipes.push(newRecipe);
+    await author.save();
+
+    let result = await newRecipe.save();
+
+    res.status(201).json(result);
+});
+
+router.delete('/:id/published_recipes/:recipe_id',  async(req, res) => {
+
+    let author = await Author.findById(req.params.id);
+    if(!author) return res.status(404).send({message: "Author with given id was not found."});
+
+    let result = await Recipe.findByIdAndRemove(req.params.recipe_id);
+    if (!result) {
+        return res.status(404).send({message: "Recipe with given id was not found."});
+    }
+    else{
+        let index = author.published_recipes.findIndex((recipe) => {
+            return recipe._id.toString() === req.params.recipe_id.toString(); 
+        });
+        author.published_recipes.splice(index, 1);
+        await author.save();
+        res.status(200).send(result);
+    }
 });
 
 router.post('/', async (req, res) => {
