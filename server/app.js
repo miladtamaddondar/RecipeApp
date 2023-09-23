@@ -10,7 +10,7 @@ let ingredients = require('./endpoints/ingredientEndpoint.js');
 let authors = require('./endpoints/authorEndpoints.js');
 let recipes = require('./endpoints/RecipeEndpoint.js');
 let login = require('./endpoints/login.js');
-
+let methodOverride = require('method-override');
 // Variables
 let mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/animalDevelopmentDB';
 let port = process.env.PORT || 3000;
@@ -27,6 +27,12 @@ mongoose.connect(mongoURI).catch(function(err) {
 
 // Create Express app
 let app = express();
+
+//HTTP method override
+// override with different headers; last one takes precedence
+app.use(methodOverride('X-HTTP-Method')) //          Microsoft
+app.use(methodOverride('X-HTTP-Method-Override')) // Google/GData
+app.use(methodOverride('X-Method-Override')) //      IBM
 // Parse requests of content-type 'application/json'
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
