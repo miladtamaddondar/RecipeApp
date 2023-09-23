@@ -4,12 +4,8 @@ let morgan = require('morgan');
 let path = require('path');
 let cors = require('cors');
 let history = require('connect-history-api-fallback');
-//Endpoints
-let users = require('./endpoints/userEndpoints.js');
-let ingredients = require('./endpoints/ingredientEndpoint.js');
-let authors = require('./endpoints/authorEndpoints.js');
-let recipes = require('./endpoints/RecipeEndpoint.js');
-let login = require('./endpoints/login.js');
+// Routers 
+let v1Routers = require('./v1/endpoints/v1routes.js');
 let methodOverride = require('method-override');
 // Variables
 let mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/animalDevelopmentDB';
@@ -41,12 +37,9 @@ app.use(morgan('dev'));
 // Enable cross-origin resource sharing for frontend must be registered before api
 app.options('*', cors());
 app.use(cors());
-// Use endpoints.
-app.use('/users', users);
-app.use('/ingredients', ingredients);
-app.use('/recipes', recipes);
-app.use('/authors', authors);
-app.use('/login', login);
+// *Use endpoints version 1.
+v1Routers(app);
+
 // Import routes
 app.get('/api', function(req, res) {
     res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});

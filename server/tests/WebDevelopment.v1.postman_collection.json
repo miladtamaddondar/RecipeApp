@@ -3,8 +3,8 @@
 		"_postman_id": "6acc1cfd-e890-4cf1-994f-bef39d8b1eca",
 		"name": "WebDevelopment",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "29924728",
-		"_collection_link": "https://dark-meadow-938498.postman.co/workspace/My-Workspace~84a6d51f-7fdd-4a58-8bda-93d6c04eaf3c/collection/27488675-6acc1cfd-e890-4cf1-994f-bef39d8b1eca?action=share&source=collection_link&creator=29924728"
+		"_exporter_id": "27488675",
+		"_collection_link": "https://dark-meadow-938498.postman.co/workspace/My-Workspace~84a6d51f-7fdd-4a58-8bda-93d6c04eaf3c/collection/27488675-6acc1cfd-e890-4cf1-994f-bef39d8b1eca?action=share&source=collection_link&creator=27488675"
 	},
 	"item": [
 		{
@@ -1144,7 +1144,7 @@
 	"variable": [
 		{
 			"key": "baseURL",
-			"value": "http://localhost:3000",
+			"value": "http://localhost:3000/v1",
 			"type": "string"
 		},
 		{
