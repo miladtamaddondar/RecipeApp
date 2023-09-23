@@ -80,7 +80,26 @@ router.post('/:id/published_recipes', async (req, res) => {
     let result = await newRecipe.save();
 
     res.status(201).json(result);
-})
+});
+
+router.delete('/:id/published_recipes/:recipe_id',  async(req, res) => {
+
+    let author = await Author.findById(req.params.id);
+    if(!author) return res.status(404).send({message: "Author with given id was not found."});
+
+    let result = await Recipe.findByIdAndRemove(req.params.recipe_id);
+    if (!result) {
+        return res.status(404).send({message: "Recipe with given id was not found."});
+    }
+    else{
+        let index = author.published_recipes.findIndex((recipe) => {
+            return recipe._id.toString() === req.params.recipe_id.toString(); 
+        });
+        author.published_recipes.splice(index, 1);
+        await author.save();
+        res.status(200).send(result);
+    }
+});
 
 router.post('/', async (req, res) => {
     
