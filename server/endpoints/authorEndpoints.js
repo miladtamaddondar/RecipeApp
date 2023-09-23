@@ -31,11 +31,23 @@ router.get('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
     res.status(200).send(author);
 }));
 
-router.get('/:id/published_recipes', [validateObjectId], asyncWrapper(async (req, res) => {
+router.get('/:id/published_recipes/:page', [validateObjectId], asyncWrapper(async (req, res) => {
+    
+    let result_per_page = 10;
+    let page = parseInt(req.params.page);
+    let pagination = result_per_page * (page - 1);
+    
     let author = await Author.findById(req.params.id).populate({path: 'user', select: '-password'})
     .populate({path: 'published_recipes'});
+    
     if(!author) return res.status(404).send({message: 'Author with given id was not found.'});
     
+    author.published_recipes.sort((recipeA, recipeB) => {
+        return recipeA.name.localeCompare(recipeB.name);
+    })
+
+    author.published_recipes = author.published_recipes.splice(pagination, pagination + result_per_page);
+       
     res.status(200).send(author.published_recipes);
 }));
 
