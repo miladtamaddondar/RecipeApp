@@ -3,8 +3,8 @@
 		"_postman_id": "6acc1cfd-e890-4cf1-994f-bef39d8b1eca",
 		"name": "WebDevelopment",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "27488675",
-		"_collection_link": "https://dark-meadow-938498.postman.co/workspace/84a6d51f-7fdd-4a58-8bda-93d6c04eaf3c/collection/27488675-6acc1cfd-e890-4cf1-994f-bef39d8b1eca?action=share&source=collection_link&creator=27488675"
+		"_exporter_id": "29924728",
+		"_collection_link": "https://dark-meadow-938498.postman.co/workspace/My-Workspace~84a6d51f-7fdd-4a58-8bda-93d6c04eaf3c/collection/27488675-6acc1cfd-e890-4cf1-994f-bef39d8b1eca?action=share&source=collection_link&creator=29924728"
 	},
 	"item": [
 		{
@@ -722,6 +722,235 @@
 					"response": []
 				}
 			]
+		},
+		{
+			"name": "Recipe",
+			"item": [
+				{
+					"name": "get recipe",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Post new Ingredient Copy 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('respose code is 201', () => {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"pm.test('response to be json oject', () => {\r",
+									"    pm.response.to.be.json;\r",
+									"    const response = pm.response.json();\r",
+									"    pm.collectionVariables.set(\"ingredientId\", response._id);\r",
+									"})\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"tomato\",\r\n    \"unit_of_measurement\": \"cup\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/ingredients",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"ingredients"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "post a new ingredient2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('respose code is 201', () => {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"pm.test('response to be json oject', () => {\r",
+									"    pm.response.to.be.json;\r",
+									"    const response = pm.response.json();\r",
+									"    pm.collectionVariables.set(\"ingredientId3\", response._id);\r",
+									"})"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"baking powder\",\r\n    \"unit_of_measurement\": \"grams\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/ingredients",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"ingredients"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "post a new recipe",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/recipes",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"recipes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "post a new recipe 2",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/recipes",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"recipes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get a specific recipe",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "change recipe name",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/recipes",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"recipes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "change a recipe",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Updating a document response code to be 200', () => {\r",
+									"    pm.response.to.have.status(200);\r",
+									"})\r",
+									"\r",
+									"pm.test('Updated document matches the new values', () => {\r",
+									"    const response = pm.response.json();\r",
+									"    pm.expect(response.name).to.eql(\"orange cake\");\r",
+									"    pm.expect(response.information).to.eql(\"This is an orange cake recipe.\");\r",
+									"    pm.expect(response.nutrition_information).to.eql(\"high in fat\");\r",
+									"    pm.expect(response.ingredient).to.eql(\"tomato\");\r",
+									"    pm.expect(response.quantity).to.eql(11);\r",
+									"})"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"orange cake\",\r\n    \"information\": \"This is an orange cake recipe.\",\r\n    \"nutrition_information\": \"high in fat\",\r\n    \"list_of_ingredients\": [\r\n        {\r\n            \"ingredient\": \"tomato\",\r\n            \"quantity\": 11\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/recipes/{{recipeId2}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"recipes",
+								"{{recipeId2}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete a specific recipe",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/recipes",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"recipes"
+							]
+						}
+					},
+					"response": []
+				}
+			]
 		}
 	],
 	"event": [
@@ -760,6 +989,22 @@
 		},
 		{
 			"key": "authorId",
+			"value": ""
+		},
+		{
+			"key": "recipeId",
+			"value": ""
+		},
+		{
+			"key": "ingredientId2",
+			"value": ""
+		},
+		{
+			"key": "ingredientId3",
+			"value": ""
+		},
+		{
+			"key": "recipeId2",
 			"value": ""
 		}
 	]

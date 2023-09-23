@@ -52,18 +52,18 @@ router.post('/', async (req, res)=> {
     
     let result = await newRecipe.save();
 
-    res.status(200).send(result);
+    res.status(201).send(result);
 });
 
 router.put('/:id', [validateObjectId], async (req, res)=> {
 
-let result = await Recipe.findByIdAndUpdate(req.params.id)
+let result = await Recipe.findByIdAndUpdate(req.params.id, req.body, {new: true});
 
 if(!result) res.satus(404).res.send({message : 'the recipe with the given id was not found'});
 
 res.status(200).send(result);
 
-});
+});  
 
 router.patch('/:id', [validateObjectId], async (req, res)=> {
 
