@@ -5,13 +5,13 @@ const mongoose = require('mongoose');
 const { User, validateUser } = require('../models/UserModel.js');
 const { validateObjectId } = require('../middlewares/ObjectIdMiddleware.js');
 const bcrypt = require('bcrypt');
-
+const asyncWrapper = require('../middlewares/trycatchWrapper.js');
 const router = express.Router();
 router.use(express.json());
 
 // HTTP Handlers
 //TODO: Add middlewares for checking the valid ObjectId format in requests and try/catch block wrapper for handlers.
-router.get('/', async (req, res) => {
+router.get('/', asyncWrapper(async (req, res) => {
     try{
         let users = await User.find().select('-password');
         return res.status(200).send(users);
@@ -19,19 +19,19 @@ router.get('/', async (req, res) => {
         res.status(500).send(err)
     }
     
-});
+}));
 
-router.get('/:id', [validateObjectId], async (req, res) => {
+router.get('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
 
     let user = await User.findById(req.params.id);
     
     if(!user) return res.status(404).send({message: 'User with given id was not found.'});
     
     res.status(200).send(user);
-});
+}));
 
-router.post('/', async (req, res) => {
-    //?Ask a bout appropriate response code?
+router.post('/',  asyncWrapper(async (req, res) => {
+    
     let { error } = validateUser(req.body);
     if(error) return res.status(400).send({message: `Bad request: ${error.details[0].message}`})
 
@@ -53,9 +53,9 @@ router.post('/', async (req, res) => {
 
     let result = await user.save();
     res.status(201).send(result);
-});
+}));
 
-router.put('/:id', [validateObjectId], async (req, res) => {
+router.put('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
     let { error }  = validateUser(req.body);
     if(error) return res.status(400).send({message: `Bad request: ${error.details[0].message}`});
     
@@ -68,9 +68,9 @@ router.put('/:id', [validateObjectId], async (req, res) => {
 
     if(!user) return res.status(404).send({message: 'User with given id was not found.'});
     res.status(200).send(user);
-});
+}));
 
-router.patch('/:id', [validateObjectId], async (req, res) => {
+router.patch('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
     let user = await User.findById(req.params.id);
 
     if(!user) return res.status(404).send({message: 'user with given id was not found.'});
@@ -83,14 +83,14 @@ router.patch('/:id', [validateObjectId], async (req, res) => {
 
     user = await user.save();
     res.status(200).send(user);
-});
+}));
 
-router.delete('/:id', [validateObjectId], async (req, res) => {    
+router.delete('/:id', [validateObjectId], asyncWrapper(async (req, res) => {    
     let result = await User.findByIdAndRemove(req.params.id);
 
     if(!result) return res.status(404).send({message: 'User with given id was not fonud.'});
     res.status(200).send(result);
-});
+}));
 
 // Exporting the router.
 module.exports = router;

@@ -3,11 +3,12 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 const { User } = require('../models/UserModel.js');
+const asyncWrapper = require('../middlewares/trycatchWrapper.js');
 
 const router = express.Router();
 
 // HTTP POST handled for loggin-in
-router.post('/', async (req, res) => {
+router.post('/', asyncWrapper(async (req, res) => {
     let {email, password} = req.body;
     if(!email || !password) return res.status(400).send({message: "Bad request: Password and email are required."});
 
@@ -21,7 +22,7 @@ router.post('/', async (req, res) => {
     let token = await user.signJWT();
 
     res.status(200).header('x-access-token', token).json({token});
-});
+}));
 
 //exporting the router
 module.exports = router;
