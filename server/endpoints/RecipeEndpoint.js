@@ -57,13 +57,30 @@ router.post('/', async (req, res)=> {
 
 router.put('/:id', [validateObjectId], async (req, res)=> {
 
-let result = await Recipe.findByIdAndUpdate(req.params.id, req.body, {new: true});
+    let ingredients = await req.body.list_of_ingredients.map(async (ing) => {
+        let ingredientName = ing.ingredient.toString();
+        
+        let ingredient = await Ingredient.findOne({name: ingredientName});
 
-if(!result) res.satus(404).res.send({message : 'the recipe with the given id was not found'});
+        if(ingredient){
+            return {ingredient: ingredient._id, quantity: parseFloat(ing.quantity)}
+        }else{
+            return res.status(400).send({message: `Bad requiest - Invalid ingredient: ${ingredientName}`});
+        }
+    });
 
-res.status(200).send(result);
+    // We are forced to use Promise.all so we can make sure all the promises are resolved.
+    ingredients = await Promise.all(ingredients);
 
-});  
+    req.body.list_of_ingredients = ingredients;
+
+    let result = await Recipe.findByIdAndUpdate(req.params.id, req.body, {new: true});
+
+    if(!result) res.satus(404).res.send({message : 'the recipe with the given id was not found'});
+
+    res.status(200).send(result);
+
+});
 
 router.patch('/:id', [validateObjectId], async (req, res)=> {
 

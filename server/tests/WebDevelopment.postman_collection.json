@@ -728,9 +728,53 @@
 			"item": [
 				{
 					"name": "get recipe",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"/* pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body is an array\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"\r",
+									"    pm.expect(responseData).to.be.an('array');\r",
+									"}); */\r",
+									"// Check if the response status code is 200 (OK)\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"// Check if the response body is an array of recipes (assuming your API returns an array)\r",
+									"pm.test(\"Response body is an array of recipes\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    pm.response.to.be.ok;\r",
+									"    pm.response.to.be.withBody;\r",
+									"    pm.expect(pm.response.json()).to.be.an('array');\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/recipes/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"recipes",
+								""
+							]
+						}
 					},
 					"response": []
 				},
@@ -748,7 +792,7 @@
 									"pm.test('response to be json oject', () => {\r",
 									"    pm.response.to.be.json;\r",
 									"    const response = pm.response.json();\r",
-									"    pm.collectionVariables.set(\"ingredientId\", response._id);\r",
+									"    pm.collectionVariables.set(\"ingredientId2\", response._id);\r",
 									"})\r",
 									""
 								],
@@ -827,9 +871,38 @@
 				},
 				{
 					"name": "post a new recipe",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('respose code is 201', () => {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"pm.test('response to be json oject', () => {\r",
+									"    pm.response.to.be.json;\r",
+									"    const response = pm.response.json();\r",
+									"     pm.collectionVariables.set(\"recipeId\", response._id);\r",
+									"})\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"method": "POST",
 						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"New Recipe\",\r\n    \"information\": \"This is a new recipe.\",\r\n    \"nutrition_information\": \"Nutritional information here\",\r\n    \"list_of_ingredients\": [\r\n        {\r\n            \"ingredient\": \"tomato\",\r\n            \"quantity\": 2\r\n        }\r\n    ]\r\n}\r\n\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
 						"url": {
 							"raw": "{{baseURL}}/recipes",
 							"host": [
@@ -844,9 +917,38 @@
 				},
 				{
 					"name": "post a new recipe 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('respose code is 201', () => {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"pm.test('response to be json oject', () => {\r",
+									"    pm.response.to.be.json;\r",
+									"    const response = pm.response.json();\r",
+									"     pm.collectionVariables.set(\"recipeId2\", response._id);\r",
+									"})\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"method": "POST",
 						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"cake\",\r\n    \"information\": \"This is a new recipe.\",\r\n    \"nutrition_information\": \"Nutritional information here\",\r\n    \"list_of_ingredients\": [\r\n        {\r\n            \"ingredient\": \"baking powder\",\r\n            \"quantity\": 10\r\n        }\r\n    ]\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
 						"url": {
 							"raw": "{{baseURL}}/recipes",
 							"host": [
@@ -861,24 +963,77 @@
 				},
 				{
 					"name": "get a specific recipe",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('get the already created ingredient', () => {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test('Id matches.', () => {\r",
+									"    const response = pm.response.json();\r",
+									"    pm.expect(response._id).to.eql(pm.collectionVariables.get('recipeId'));\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/recipes/{{recipeId}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"recipes",
+								"{{recipeId}}"
+							]
+						}
 					},
 					"response": []
 				},
 				{
 					"name": "change recipe name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code 200', () => {\r",
+									"    pm.response.to.have.status(200);\r",
+									"})\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"method": "PATCH",
 						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\" : \"tomato juice\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
 						"url": {
-							"raw": "{{baseURL}}/recipes",
+							"raw": "{{baseURL}}/recipes/{{recipeId}}",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
-								"recipes"
+								"recipes",
+								"{{recipeId}}"
 							]
 						}
 					},
@@ -900,8 +1055,7 @@
 									"    pm.expect(response.name).to.eql(\"orange cake\");\r",
 									"    pm.expect(response.information).to.eql(\"This is an orange cake recipe.\");\r",
 									"    pm.expect(response.nutrition_information).to.eql(\"high in fat\");\r",
-									"    pm.expect(response.ingredient).to.eql(\"tomato\");\r",
-									"    pm.expect(response.quantity).to.eql(11);\r",
+									"    pm.expect(response.list_of_ingredients[0].quantity).to.eql(11);\r",
 									"})"
 								],
 								"type": "text/javascript"
@@ -935,16 +1089,30 @@
 				},
 				{
 					"name": "delete a specific recipe",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code 200\", () => {\r",
+									"    pm.response.to.have.status(200);\r",
+									"})"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{baseURL}}/recipes",
+							"raw": "{{baseURL}}/recipes/{{recipeId}}",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
-								"recipes"
+								"recipes",
+								"{{recipeId}}"
 							]
 						}
 					},
