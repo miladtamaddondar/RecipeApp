@@ -9,7 +9,7 @@ const asyncWrapper = require('../../middlewares/trycatchWrapper.js');
 const router = express.Router();
 router.use(express.json());
 
-// HTTP Handlers
+//HTTP Handlers
 //TODO: Add middlewares for checking the valid ObjectId format in requests and try/catch block wrapper for handlers.
 router.get('/', asyncWrapper(async (req, res) => {
     try{
@@ -42,9 +42,13 @@ router.get('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
 
     const userWithLinks = {
         _id: user.id,
-        username : user.username,
-        email : user.email,
-        favorite_recipes : `/users/${user._id}/favorite_recipes`,
+        username: user.username,
+        email: user.email,
+        favorite_recipes: {
+            href: `/users/${user._id}/favorite_recipes`,
+            rel: 'favorite_recipes',
+            type: 'GET'
+        }
     }
     
     res.status(200).send(userWithLinks);
