@@ -61,7 +61,20 @@ router.get('/:id/published_recipes/:recipe_id', asyncWrapper(async (req, res) =>
     })
 
     if (!recipe) return res.status(404).send({message: "No recipe was found in author's published recipes"})
-    res.status(200).send(recipe);
+
+    // Creating the HATEOAS
+    const recipeWithLink = {
+        recipeId: recipe._id,
+        recipeName: recipe.name,
+        links: [
+            {
+                href: `/authors/${req.params.id}/published_recipes/${req.params.recipe_id}/ratings`,
+                rel: 'ratings',
+                type: 'GET',
+            },
+        ],
+    };
+    res.status(200).send(recipeWithLink);
 }));
 
 router.post('/:id/published_recipes', asyncWrapper(async (req, res) => {
