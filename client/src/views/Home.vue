@@ -5,13 +5,14 @@
       <p>Message from the server:<br/>
       {{ message }}</p>
     </b-jumbotron>
+    <Test/>
   </div>
 </template>
 
 <script>
 // @ is an alias to /src
 import { Api } from '@/Api'
-
+import Test from '../components/Test.vue'
 export default {
   name: 'home',
   data() {
@@ -29,6 +30,9 @@ export default {
           this.message = error
         })
     }
+  },
+  components: {
+    Test
   }
 }
 </script>
