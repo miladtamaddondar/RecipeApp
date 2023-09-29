@@ -41,7 +41,7 @@ app.use(cors());
 v1Routers(app);
 
 // Import routes
-app.get('/api', function(req, res) {
+app.get('/', function(req, res) {
     res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});
 });
 
