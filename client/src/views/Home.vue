@@ -11,7 +11,7 @@
 import { ref } from 'vue' // Import ref from Vue 3
 import { Api } from '@/Api'
 import SearchBar from '../components/SearchBar.vue'
-//import Header from '../components/Header.vue';
+import Header from '../components/Header.vue';
 
 const array = [  
   {_id: '111', name: 'salt'},
