@@ -1,40 +1,56 @@
 <template>
   <div>
     <Header></Header>
-    <SearchBar :ingredients="array"/>
-    
+    <SearchBar :ingredients="ingredients" @find-recipes="findRecipes"/>
+    <HomeRecipes :recipes="filteredRecipes"/>
   </div> 
 </template>
 
 <script setup>
 // @ is an alias to /src
-import { ref } from 'vue' // Import ref from Vue 3
+import { ref, onMounted } from 'vue' // Import ref from Vue 3
 import { Api } from '@/Api'
+import Header from '../components/Header.vue'
 import SearchBar from '../components/SearchBar.vue'
-import Header from '../components/Header.vue';
+import HomeRecipes from '../components/HomeRecipes.vue'
 
-const array = [  
-  {_id: '111', name: 'salt'},
-  {_id: '112', name: 'pepper'},
-  {_id: '113', name: 'tomato'},
-  {_id: '114', name: 'tuna'},
-  {_id: '115', name: 'tuna'},
-  {_id: '116', name: 'suna'},
-  {_id: '117', name: 'luna'},
-  {_id: '118', name: 'ouna'},
-  {_id: '119', name: 'runa'},
-  {_id: '120', name: 'kuna'},
-  {_id: '121', name: 'nuna'},
-]
+let ingredients = ref([])
+let recipes = ref([])
 
-const message = ref('none') // Define message as a ref
-const getMessage = () => {
-Api.get('/').then(response => {
-  message.value = response.data.message // Update message using .value
-})
-.catch(error => {
-  message.value = error
-})
+let filteredRecipes = ref([]);
+
+onMounted(async () => {
+  const ingredientResponse  = await Api.get('/v1/ingredients')
+  ingredients.value = ingredientResponse.data
+
+  const recipeResponse = await Api.get('/v1/recipes')
+  recipes.value = recipeResponse.data
+}); 
+
+async function findRecipes(ingredients) {
+
+  let foundRecipes = recipes.value.filter((recipe) => {
+
+    let count = 0
+    //console.log('hello')
+    for(let i = 0 ; i < recipe.list_of_ingredients.length ; i++){
+
+      let currentRecipeIngredient = recipe.list_of_ingredients[i]
+
+      for(let j = 0 ; j < ingredients.length ; j++){
+
+        let currentUserIngredient = ingredients[j]
+
+        if(currentRecipeIngredient.ingredient.name === currentUserIngredient){
+          count++;
+          break;
+        }
+      }
+    }
+    return count === recipe.list_of_ingredients.length
+  })
+
+  filteredRecipes.value = foundRecipes;
 }
 
 </script>

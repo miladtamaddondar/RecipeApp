@@ -10,7 +10,7 @@ router.use(express.json());
 //needs a wrapper
 router.get ('/', asyncWrapper(async (req, res) => {
     try{
-        let recipes = await Recipe.find();
+        let recipes = await Recipe.find().populate('list_of_ingredients.ingredient', 'name');
         res.status(200).send(recipes); 
     }
     catch{

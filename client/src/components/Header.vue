@@ -13,7 +13,7 @@
             <div class="overlay" id="menu">
                 <a type="button" href="javascript:void(0)" @click="closeMenu()" class="closebtn" aria-label="Close">&times;</a>
                 <div class="menu-items text-center">
-                    <li><a href="#"> Home page </a></li>
+                    <li><a href="/"> Home page </a></li>
                     <li><a href="#"> Profile </a></li>
                     <li><a href="#"> favorite recipes </a></li>
                     <li><a href="#"> Add new recipe </a></li>
@@ -26,14 +26,14 @@
 <script setup>
 
 function openMenu() {
-    document.getElementById("menu").style.visibility = "visible";  
-    document.getElementById("menu").style.width = "120%";
-    document.getElementById("menu").style.translate = "0px 0px";
+    document.getElementById("menu").style.visibility = "visible"  
+    document.getElementById("menu").style.width = "120%"
+    document.getElementById("menu").style.translate = "0px 0px"
 }
 
 function closeMenu() {
-    document.getElementById("menu").style.width = "0%";
-    document.getElementById("menu").style.translate = "-30px 0px";
+    document.getElementById("menu").style.width = "0%"
+    document.getElementById("menu").style.translate = "-30px 0px"
 }
 </script>
 
