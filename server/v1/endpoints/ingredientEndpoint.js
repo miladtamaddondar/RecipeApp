@@ -7,7 +7,7 @@ const router = express.Router();
 router.use(express.json());
 
 router.get('/', asyncWrapper(async (req, res) => {
-        let ingredients = await Ingredient.find();
+        let ingredients = await Ingredient.find().sort('name');
         return res.status(200).send(ingredients);
 }));
 

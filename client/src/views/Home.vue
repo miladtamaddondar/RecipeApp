@@ -1,44 +1,62 @@
 <template>
   <div>
-    <b-jumbotron header="DIT342 Frontend" lead="Welcome to your DIT342 Frontend Vue.js App">
-      <b-button class="btn_message btn" variant="primary" v-on:click="getMessage()" >Get Message from Server</b-button>
-      <p>Message from the server:<br/>
-      {{ message }}</p>
-    </b-jumbotron>
-    <Test/>
-  </div>
+    <Header></Header>
+    <SearchBar :ingredients="ingredients" @find-recipes="findRecipes"/>
+    <HomeRecipes :recipes="filteredRecipes"/>
+  </div> 
 </template>
 
-<script>
+<script setup>
 // @ is an alias to /src
+import { ref, onMounted } from 'vue' // Import ref from Vue 3
 import { Api } from '@/Api'
-import Test from '../components/Test.vue'
-export default {
-  name: 'home',
-  data() {
-    return {
-      message: 'none'
+import Header from '../components/Header.vue'
+import SearchBar from '../components/SearchBar.vue'
+import HomeRecipes from '../components/HomeRecipes.vue'
+
+let ingredients = ref([])
+let recipes = ref([])
+
+let filteredRecipes = ref([]);
+
+onMounted(async () => {
+  const ingredientResponse  = await Api.get('/v1/ingredients')
+  ingredients.value = ingredientResponse.data
+
+  const recipeResponse = await Api.get('/v1/recipes')
+  recipes.value = recipeResponse.data
+}); 
+
+async function findRecipes(ingredients) {
+
+  let foundRecipes = recipes.value.filter((recipe) => {
+
+    let count = 0
+    //console.log('hello')
+    for(let i = 0 ; i < recipe.list_of_ingredients.length ; i++){
+
+      let currentRecipeIngredient = recipe.list_of_ingredients[i]
+
+      for(let j = 0 ; j < ingredients.length ; j++){
+
+        let currentUserIngredient = ingredients[j]
+
+        if(currentRecipeIngredient.ingredient.name === currentUserIngredient){
+          count++;
+          break;
+        }
+      }
     }
-  },
-  methods: {
-    getMessage() {
-      Api.get('/')
-        .then(response => {
-          this.message = response.data.message
-        })
-        .catch(error => {
-          this.message = error
-        })
-    }
-  },
-  components: {
-    Test
-  }
+    return count === recipe.list_of_ingredients.length
+  })
+
+  filteredRecipes.value = foundRecipes;
 }
+
 </script>
 
 <style>
 .btn_message {
-  margin-bottom: 1em;
+  margin-bottom: 1em
 }
 </style>
