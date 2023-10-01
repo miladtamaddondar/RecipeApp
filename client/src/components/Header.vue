@@ -17,6 +17,7 @@
                     <li><a href="#"> Profile </a></li>
                     <li><a href="#"> favorite recipes </a></li>
                     <li><a href="#"> Add new recipe </a></li>
+                    <li> <router-link :to= "{ name: LogIn}" > login </router-link></li>
                 </div>
             </div>
         </div>
@@ -24,6 +25,8 @@
 </template>
 
 <script setup>
+import { RouterLink } from 'vue-router';
+
 
 function openMenu() {
     document.getElementById("menu").style.visibility = "visible"  
