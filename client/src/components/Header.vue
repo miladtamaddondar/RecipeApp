@@ -11,7 +11,7 @@
             </div>
             <div class="col d-flex justify-content-end"><div class="me-2">
                 <div v-if="user"> <img src="user.profile_picture" alt="user profile picture"></div>
-                <div v-else> <button class="btn" id="loginButton"><i class="bi bi-box-arrow-in-right" style="font-size: 25px; color: #f1f1f1;"></i></button></div>
+                <div v-else> <router-link :to="{name: 'Login'}" class="btn" id="loginButton"><i class="bi bi-box-arrow-in-right" style="font-size: 25px; color: #f1f1f1;"></i></router-link></div>
             </div></div>
             <div class="overlay" id="menu">
                 <a type="button" href="javascript:void(0)" @click="closeMenu()" class="closebtn" aria-label="Close">&times;</a>

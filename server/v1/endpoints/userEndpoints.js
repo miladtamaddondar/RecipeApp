@@ -75,8 +75,14 @@ router.post('/',  asyncWrapper(async (req, res) => {
         profile_picture: req.body.profile_picture
     })
 
-    let result = await user.save();
-    res.status(201).send(result);
+    let token = await user.signJWT();
+    let savedUser = await user.save();
+
+    Object.assign(savedUser._doc, {'x-access-token': token}); 
+    // For some reasons can't add object directly to the mongoose results we have to add extra properties to 
+    // the _doc property 
+
+    res.status(201).json(savedUser);
 }));
 
 router.put('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
