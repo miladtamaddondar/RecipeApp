@@ -71,17 +71,11 @@
       password: loginPassword.value
     }
   }) 
-  
- 
+   
   const togglePage = () => {
     isSignup.value = !isSignup.value
   }
-  
-  const signup = () => {
-  }
-  
-  const login = () => {
-  }
+
   </script>
   
   <style scoped>
