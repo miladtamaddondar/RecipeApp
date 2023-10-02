@@ -10,7 +10,7 @@
                 <img class="img-fluid mt-3" src="../front-end-images/logo.png.png" alt="logo" style="width: 70px; height: 70px;">
             </div>
             <div class="col d-flex justify-content-end"><div class="me-2">
-                <div v-if="user"> <img src="user.profile_picture" alt="user profile picture"></div>
+                <div v-if="user.isLoggedIn"> <img src="../front-end-images/blank-profile-picture.png" alt="user profile picture" style="height: 30px; width: 30px; border-radius: 50%;"></div>
                 <div v-else> <router-link :to="{name: 'Login'}" class="btn" id="loginButton"><i class="bi bi-box-arrow-in-right" style="font-size: 25px; color: #f1f1f1;"></i></router-link></div>
             </div></div>
             <div class="overlay" id="menu">
@@ -20,7 +20,7 @@
                     <li><a href="#"> Profile </a></li>
                     <li><a href="#"> favorite recipes </a></li>
                     <li><a href="#"> Add new recipe </a></li>
-                    <li> <router-link :to= "{ name: 'Login' }"> Login </router-link></li>
+                    <li v-if="!user.isLoggedIn"> <router-link :to= "{ name: 'Login' }"> Login </router-link></li>
                 </div>
             </div>
         </div>
@@ -28,8 +28,10 @@
 </template>
 
 <script setup>
+import { computed, onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 
+const user = ref({ name: '', email: '', isLoggedIn: false });
 
 function openMenu() {
     document.getElementById("menu").style.visibility = "visible"  
@@ -42,7 +44,18 @@ function closeMenu() {
     document.getElementById("menu").style.translate = "-30px 0px"
 }
 
+onMounted(() => {
+    const token = localStorage.getItem('x-access-token')
+
+    if(token){
+        user.value = {name: 'user', email: 'user@gmail.com', isLoggedIn: true}
+        console.log('token recieved.', token)
+    }
+
+})
+
 let props = defineProps(['user']);
+
 
 </script>
 
