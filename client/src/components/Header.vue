@@ -9,7 +9,10 @@
             <div class="col">
                 <img class="img-fluid mt-3" src="../front-end-images/logo.png.png" alt="logo" style="width: 70px; height: 70px;">
             </div>
-            <div class="col d-flex justify-content-end"><div class="me-5">profile</div></div>
+            <div class="col d-flex justify-content-end"><div class="me-2">
+                <div v-if="user"> <img src="user.profile_picture" alt="user profile picture"></div>
+                <div v-else> <button class="btn" id="loginButton"><i class="bi bi-box-arrow-in-right" style="font-size: 25px; color: #f1f1f1;"></i></button></div>
+            </div></div>
             <div class="overlay" id="menu">
                 <a type="button" href="javascript:void(0)" @click="closeMenu()" class="closebtn" aria-label="Close">&times;</a>
                 <div class="menu-items text-center">
@@ -38,9 +41,20 @@ function closeMenu() {
     document.getElementById("menu").style.width = "0%"
     document.getElementById("menu").style.translate = "-30px 0px"
 }
+
+let props = defineProps(['user']);
+
 </script>
 
 <style scoped>
+
+#loginButton{
+    padding: 0 8px 0px 2px; 
+    margin: 0;
+    background-color: #28282B;
+    text-decoration: none;
+    box-shadow: none;
+}
 
 .overlay {
     visibility: hidden;

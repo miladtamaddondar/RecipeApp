@@ -2,7 +2,7 @@
     <div class="container mt-4">
         <div class="row justify-content-center">
             <div class="col-lg-8 col-md-12">
-                <div class="mb-3" v-for="recipe in recipes">
+                <div class="mb-3" v-for="recipe in shown_recieps" :key="recipe._id">
                     <div class="recipesBox">
                         <div class="photoBox"><img src="../front-end-images/food.jpg" alt="food"></div>
                         <div class="titleBox"><h5> {{ recipe.name }}</h5></div>
@@ -10,22 +10,44 @@
                 </div>
             </div>
         </div>
+        <div class="row justify-content-center mb-5" v-show="props.recipes.length > 1">
+            <div class="col">
+                <button class="btn me-3" @click="goPreviousPage" :disabled="currentPage === 1">Previous page</button>
+                <button class="btn" @click="goNextPage" :disabled="lastIndex >= props.recipes.length">Next page</button>
+            </div>
+        </div>
     </div>
 </template>
 
 <script setup> 
-import { defineProps, ref } from 'vue'
+import { computed, defineProps, ref } from 'vue'
 
-defineProps(['recipes'])
+let props = defineProps(['recipes'])
 //TODO: Paginatioin to be added.
-let pageNumber = ref(0);
 const recipes_per_page = 10;
+let currentPage = ref(1);
+
+let startIndex = computed(() => { return ((currentPage.value - 1) * recipes_per_page)})
+let lastIndex = computed(() => { return (startIndex.value + recipes_per_page)})
+
+let shown_recieps = computed(() => {
+    return props.recipes.slice(startIndex.value, lastIndex.value)
+})
+
+function goNextPage() {
+    currentPage.value++
+}
+
+function goPreviousPage(){
+    if(currentPage.value > 1){
+        currentPage.value--
+    }
+}
+
 
 </script>
 
 <style scoped>
-
-
 
 .recipesBox {
     display: flex;
