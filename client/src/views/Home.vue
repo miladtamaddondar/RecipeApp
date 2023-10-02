@@ -14,6 +14,7 @@ import Header from '../components/Header.vue'
 import SearchBar from '../components/SearchBar.vue'
 import HomeRecipes from '../components/HomeRecipes.vue'
 
+
 let ingredients = ref([])
 let recipes = ref([])
 

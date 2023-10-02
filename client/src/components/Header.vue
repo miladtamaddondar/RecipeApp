@@ -13,10 +13,11 @@
             <div class="overlay" id="menu">
                 <a type="button" href="javascript:void(0)" @click="closeMenu()" class="closebtn" aria-label="Close">&times;</a>
                 <div class="menu-items text-center">
-                    <li><a href="/"> Home page </a></li>
+                    <li> <router-link :to= "{ name: 'Home' }"> Home </router-link> </li>
                     <li><a href="#"> Profile </a></li>
                     <li><a href="#"> favorite recipes </a></li>
                     <li><a href="#"> Add new recipe </a></li>
+                    <li> <router-link :to= "{ name: 'Login' }"> Login </router-link></li>
                 </div>
             </div>
         </div>
@@ -24,6 +25,8 @@
 </template>
 
 <script setup>
+import { RouterLink } from 'vue-router';
+
 
 function openMenu() {
     document.getElementById("menu").style.visibility = "visible"  
