@@ -1,6 +1,5 @@
 <template>
     <div>
-      <Header></Header>
       <div class="container mt-4">
         <div class="row justify-content-center">
           <div class="col-lg-8 col-md-12">
@@ -48,11 +47,8 @@
   
   <script setup>
   import { ref } from 'vue'
-  import Header from '../components/Header.vue'
-  
-  
+    
   const isSignup = ref(true)
-  
   
   const signupUsername = ref('')
   const signupPassword = ref('')

@@ -5,7 +5,7 @@
   
   <script setup>
   import Header from '../components/Header.vue'
-  import LogIn from './components/LogIn.vue'
+  import LogIn from '../components/LogIn.vue'
   </script>
   
   <style>
