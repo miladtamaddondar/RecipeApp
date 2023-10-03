@@ -1,8 +1,10 @@
 <template>
     <Header></Header>
-    <LogIn @sign-up="postNewUser" @log-in="loginUser"></LogIn>
+    <LogIn v-if="isLogin" @log-in="loginUser" @toggle-form="toggleForm"></LogIn>
+    <SingUp v-else @sign-up="postNewUser" @toggle-form="toggleForm"></SingUp>
     <div class="container">
       <div class="row justify-content-center">
+
         <div v-if="invalidData" class="col-12 d-flex justify-content-center">
           <div class="warning"><i class="bi bi-dash-circle"></i><span class="ms-2">Invalid password or email format</span></div>
         </div>
@@ -16,40 +18,47 @@
 <script setup>
 import Header from '../components/Header.vue'
 import LogIn from '../components/LogIn.vue'
+import SingUp from '../components/SingUp.vue'
 import { Api } from '../Api.js'
 import router from '../router'
 import { ref } from 'vue'
 
 let invalidData = ref(false)
 let duplicatedEmail = ref(false)
+let isLogin = ref(true)
 
 async function postNewUser(newUser) {
+  try {
+    const response = await Api.post('/v1/users', newUser);
 
-  Api.post('/v1/users', newUser)
-  .then((response) => {
+    if (response.status === 201) {
 
-    if(response.status === 201){
-      localStorage.setItem('x-access-token', response.data.x-access-token)
-      router.push({path: '/'})
+      localStorage.setItem('x-access-token', response.data.token)
+      router.push({ name: 'Home' })
+
+    } else if (response.status === 200) {
+
+      duplicatedEmail.value = true;
+      invalidData.value = false;
+      
     }
-    else if (response.status === 200) {
-      duplicatedEmail.value = true
-      invalidData.value = false
-    }
-  })
-  .catch((error) => {
-
+  } catch (error) {
     console.error(error);
 
-    if (error.response.status === 400) {
-      invalidData.value = true
-      duplicatedEmail.value = false;
+    if (error.response) {
+      // Check if the error has a response object
+      if (error.response.status === 400) {
+        invalidData.value = true;
+        duplicatedEmail.value = false;
+      } else if (error.response.status === 500) {
+        // Internal server error page
+      }
+    } else {
+      // Handle other errors (e.g., network issues)
+      console.error('Network error or request failed:', error.message);
     }
-    if (error.response.status === 500) {
-      // Internal server error page 
-    }
-  })
-} 
+  }
+}
 
 async function loginUser(oldUser) {
 
@@ -65,6 +74,11 @@ async function loginUser(oldUser) {
   })
 }
 
+function toggleForm() {
+  isLogin.value = !isLogin.value
+  invalidData.value = false
+  duplicatedEmail.value = false
+}
 
 </script>
   

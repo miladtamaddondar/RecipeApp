@@ -78,7 +78,7 @@ router.post('/',  asyncWrapper(async (req, res) => {
     let token = await user.signJWT();
     let savedUser = await user.save();
 
-    Object.assign(savedUser._doc, {'x-access-token': token}); 
+    Object.assign(savedUser._doc, {'token': token}); 
     // For some reasons can't add object directly to the mongoose results we have to add extra properties to 
     // the _doc property 
 
