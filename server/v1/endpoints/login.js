@@ -13,7 +13,7 @@ router.post('/', asyncWrapper(async (req, res) => {
     if(!email || !password) return res.status(400).send({message: "Bad request: Password and email are required."});
 
     let user = await User.findOne({email: req.body.email});
-    if(!user) return res.status(409).send({message: 'Bad request - No user was fount by given email.'});
+    if(!user) return res.status(404).send({message: 'Bad request - No user was fount by given email.'});
 
     let isValidPassword = await bcrypt.compare(password, user.password);
 

@@ -67,7 +67,7 @@ function toggleDropdown() {
 
 function logOut() {
     localStorage.removeItem('x-access-token')
-    user.value = {}
+    user.value = {isLoggedIn: false}
 
     router.push({name: 'Home'})
 }
