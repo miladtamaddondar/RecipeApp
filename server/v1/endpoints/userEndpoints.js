@@ -4,13 +4,13 @@ const express = require('express');
 const mongoose = require('mongoose');
 const { User, validateUser } = require('../../models/UserModel.js');
 const { validateObjectId } = require('../../middlewares/ObjectIdMiddleware.js');
+const { authentication } = require('../../middlewares/authentication.js');
 const bcrypt = require('bcrypt');
 const asyncWrapper = require('../../middlewares/trycatchWrapper.js');
 const router = express.Router();
 router.use(express.json());
 
 //HTTP Handlers
-//TODO: Add middlewares for checking the valid ObjectId format in requests and try/catch block wrapper for handlers.
 router.get('/', asyncWrapper(async (req, res) => {
     try{
         let users = await User.find().select('-password');
@@ -34,7 +34,7 @@ router.get('/:id/favorite_recipes', [validateObjectId], asyncWrapper(async (req,
 }))
 
 
-router.get('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
+router.get('/:id', [authentication, validateObjectId], asyncWrapper(async (req, res) => {
 
     let user = await User.findById(req.params.id);
     
@@ -57,7 +57,7 @@ router.get('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
 router.post('/',  asyncWrapper(async (req, res) => {
     
     let { error } = validateUser(req.body);
-    if(error) return res.status(400).send({message: `Bad request: ${error.details[0].message}`})
+    if (error) return res.status(400).send({message: `Bad request: ${error.details[0].message}`})
 
     let user = await User.findOne({email: req.body.email});
 
