@@ -3,6 +3,7 @@ const express = require('express');
 const { Author } = require('../../models/AuthorModel.js');
 const { User } = require('../../models/UserModel.js');
 const { validateObjectId } = require('../../middlewares/ObjectIdMiddleware.js');
+const { authentication } = require('../../middlewares/authentication.js');
 const { Recipe } = require('../../models/RecipeModel.js');
 const { Ingredient } = require('../../models/IngredientModel.js');
 const asyncWrapper = require('../../middlewares/trycatchWrapper.js');
@@ -22,9 +23,10 @@ router.get('/', asyncWrapper(async (req, res) => {
     }
 }));
 
-router.get('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
+// id in case of autthor it is not autho's own id it's user's id.
+router.get('/:userId', [authentication ,validateObjectId], asyncWrapper(async (req, res) => {
 
-    let author = await Author.findById(req.params.id).populate({path: 'user', select: '-password'});
+    let author = await Author.findOne({user: req.params.userId}).populate({path: 'user', select: '-password'});
 
     if(!author) return res.status(404).send({message: 'Author with given id was not found.'});
     

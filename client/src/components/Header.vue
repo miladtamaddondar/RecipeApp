@@ -79,7 +79,6 @@ onMounted(async () => {
     const token = localStorage.getItem('x-access-token')
 
     if(token){
-        //TODO replace this with real algorithm of retrieving of the real user.
         const response = await Api.get('/v1/users/:id', {
             headers: {
                 'x-access-token': token
@@ -88,12 +87,26 @@ onMounted(async () => {
 
         if(response.status === 200){
             user.value = { ...response.data, isLoggedIn: true };
+            // Check if recived user is also an author
+            Api.get('/v1/authors/:id', {
+                headers: {
+                    'x-access-token': token
+                }
+            })
+            .then((response) => {
+                if (response.status === 200) {
+                    user.value = { ...user.value, isAuthor: true}
+                }
+            })
+            .catch((error) => {
+                if(error.response.status === 404){ 
+                    user.value = { ...user.value, isAuthor: false}
+                }
+            })
         }
     }
 
 })
-
-let props = defineProps(['user']);
 
 
 </script>

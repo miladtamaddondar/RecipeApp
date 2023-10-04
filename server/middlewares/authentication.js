@@ -9,8 +9,8 @@ function authentication(req, res, next) {
 
     try{
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        req.user = decoded;
         req.params.id = decoded._id;
+        req.params.userId = decoded._id; // In case if we are sending a request to other endpoints than users's
         next();
     } catch(err) {
         console.error(err);
