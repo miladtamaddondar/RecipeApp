@@ -1,10 +1,10 @@
 {
 	"info": {
 		"_postman_id": "6acc1cfd-e890-4cf1-994f-bef39d8b1eca",
-		"name": "WebDevelopment",
+		"name": "WebDevelopment.v1",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "27488675",
-		"_collection_link": "https://dark-meadow-938498.postman.co/workspace/My-Workspace~84a6d51f-7fdd-4a58-8bda-93d6c04eaf3c/collection/27488675-6acc1cfd-e890-4cf1-994f-bef39d8b1eca?action=share&source=collection_link&creator=27488675"
+		"_collection_link": "https://dark-meadow-938498.postman.co/workspace/84a6d51f-7fdd-4a58-8bda-93d6c04eaf3c/collection/27488675-6acc1cfd-e890-4cf1-994f-bef39d8b1eca?action=share&source=collection_link&creator=27488675"
 	},
 	"item": [
 		{
@@ -357,6 +357,7 @@
 									"\r",
 									"    const response = pm.response.json();\r",
 									"    pm.collectionVariables.set('userId', response._id);\r",
+									"    pm.collectionVariables.set('x-access-token', response.token)\r",
 									"});"
 								],
 								"type": "text/javascript"
@@ -450,7 +451,13 @@
 					],
 					"request": {
 						"method": "GET",
-						"header": [],
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "{{x-access-token}}",
+								"type": "text"
+							}
+						],
 						"url": {
 							"raw": "{{baseURL}}/authors/{{authorId}}",
 							"host": [
