@@ -11,6 +11,8 @@ let methodOverride = require('method-override');
 let mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/animalDevelopmentDB';
 let port = process.env.PORT || 3000;
 
+// Loads the environment variables
+require('dotenv').config({path: 'config/.env'})
 // Connect to MongoDB
 mongoose.connect(mongoURI).catch(function(err) {
     if (err) {

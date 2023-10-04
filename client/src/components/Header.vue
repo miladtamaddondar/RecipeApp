@@ -9,10 +9,19 @@
             <div class="col">
                 <img class="img-fluid mt-3" src="../front-end-images/logo.png.png" alt="logo" style="width: 70px; height: 70px;">
             </div>
-            <div class="col d-flex justify-content-end"><div class="me-2">
-                <div v-if="user"> <img src="user.profile_picture" alt="user profile picture"></div>
-                <div v-else> <button class="btn" id="loginButton"><i class="bi bi-box-arrow-in-right" style="font-size: 25px; color: #f1f1f1;"></i></button></div>
-            </div></div>
+            <div class="col d-flex justify-content-end">
+                <div class="me-2">
+                    <!--Usr profile picture-->
+                    <div v-if="user.isLoggedIn">
+                        <a href="javascript:void(0)" @click="toggleDropdown" role="button"><img src="../front-end-images/blank-profile-picture.png" alt="user profile picture" style="height: 30px; width: 30px; border-radius: 50%;"></a>
+                        <div id="dropdown-content">
+                            <li class="item-of-dropdown"><a href="javascript:void(0)" @click="logOut"> Log out </a></li>
+                        </div>
+                    </div>
+                    <!--Login button-->
+                    <div v-else> <router-link :to="{name: 'Login'}" class="btn" id="loginButton"><i class="bi bi-box-arrow-in-right" style="font-size: 25px; color: #f1f1f1;"></i></router-link></div>
+                </div>
+            </div>
             <div class="overlay" id="menu">
                 <a type="button" href="javascript:void(0)" @click="closeMenu()" class="closebtn" aria-label="Close">&times;</a>
                 <div class="menu-items text-center">
@@ -20,7 +29,7 @@
                     <li><a href="#"> Profile </a></li>
                     <li><a href="#"> favorite recipes </a></li>
                     <li><a href="#"> Add new recipe </a></li>
-                    <li> <router-link :to= "{ name: 'Login' }"> Login </router-link></li>
+                    <li v-if="!user.isLoggedIn"> <router-link :to= "{ name: 'Login' }"> Login </router-link></li>
                 </div>
             </div>
         </div>
@@ -28,8 +37,12 @@
 </template>
 
 <script setup>
+import { onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
+import router from '../router';
+import { Api } from '../Api';
 
+const user = ref({isLoggedIn: false });
 
 function openMenu() {
     document.getElementById("menu").style.visibility = "visible"  
@@ -42,7 +55,44 @@ function closeMenu() {
     document.getElementById("menu").style.translate = "-30px 0px"
 }
 
+function toggleDropdown() {
+    const dropdown = document.getElementById("dropdown-content")
+
+    if(dropdown.style.display === "block"){
+        dropdown.style.display = "none"
+    }else {
+        dropdown.style.display = "block"
+    }
+}
+
+function logOut() {
+    localStorage.removeItem('x-access-token')
+    user.value = {isLoggedIn: false}
+
+    router.push({name: 'Home'})
+}
+
+
+onMounted(async () => {
+    const token = localStorage.getItem('x-access-token')
+
+    if(token){
+        //TODO replace this with real algorithm of retrieving of the real user.
+        const response = await Api.get('/v1/users/:id', {
+            headers: {
+                'x-access-token': token
+            }
+        })
+
+        if(response.status === 200){
+            user.value = { ...response.data, isLoggedIn: true };
+        }
+    }
+
+})
+
 let props = defineProps(['user']);
+
 
 </script>
 
@@ -101,5 +151,37 @@ let props = defineProps(['user']);
 .overlay a:hover {
     color:  #f1f1f1;
 }
+
+.item-of-dropdown{
+    color: #f1f1f1;
+    font-weight: bold;
+    text-decoration: none;
+    background-color: red;
+    list-style: none;
+    padding: 2px;
+    border-radius: 20px; 
+}
+
+.item-of-dropdown a {
+    text-decoration: none;
+    color: #f1f1f1;
+}
+
+
+#dropdown-content {
+    display: none;
+    position: absolute;
+    right: 1%;
+    background-color: black;
+    min-width: 140px;
+    border: 1px solid #000000 ;
+    border-radius: 20px;
+    margin-top: 5px;
+    padding: 5px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+
 
 </style>
