@@ -26,10 +26,12 @@
                 <a type="button" href="javascript:void(0)" @click="closeMenu()" class="closebtn" aria-label="Close">&times;</a>
                 <div class="menu-items text-center">
                     <li> <router-link :to= "{ name: 'Home' }"> Home </router-link> </li>
-                    <li><a href="#"> Profile </a></li>
-                    <li><a href="#"> favorite recipes </a></li>
-                    <li><a href="#"> Add new recipe </a></li>
+                    <!--Change this to favorite recipes page later on-->
+                    <li v-if="user.isLoggedIn"><router-link :to="{ name: 'Home'}"> Favorite recipes </router-link></li> 
+                    <!--Change this :to to AddRecipe leter-->
+                    <li v-if="user.isAuthor"><router-link :to="{ name: 'Home' }"> Add a new recipe </router-link></li>
                     <li v-if="!user.isLoggedIn"> <router-link :to= "{ name: 'Login' }"> Login </router-link></li>
+                    <li v-else @click="logOut"> <router-link :to="{ name: 'Home'}">Log out</router-link></li>
                 </div>
             </div>
         </div>
@@ -42,7 +44,7 @@ import { RouterLink } from 'vue-router';
 import router from '../router';
 import { Api } from '../Api';
 
-const user = ref({isLoggedIn: false });
+const user = ref({isLoggedIn: false, isAuthor: false});
 
 function openMenu() {
     document.getElementById("menu").style.visibility = "visible"  
@@ -67,7 +69,7 @@ function toggleDropdown() {
 
 function logOut() {
     localStorage.removeItem('x-access-token')
-    user.value = {isLoggedIn: false}
+    user.value = {isLoggedIn: false, isAuthor: false}
 
     router.push({name: 'Home'})
 }
@@ -77,7 +79,6 @@ onMounted(async () => {
     const token = localStorage.getItem('x-access-token')
 
     if(token){
-        //TODO replace this with real algorithm of retrieving of the real user.
         const response = await Api.get('/v1/users/:id', {
             headers: {
                 'x-access-token': token
@@ -86,12 +87,26 @@ onMounted(async () => {
 
         if(response.status === 200){
             user.value = { ...response.data, isLoggedIn: true };
+            // Check if recived user is also an author
+            Api.get('/v1/authors/:id', {
+                headers: {
+                    'x-access-token': token
+                }
+            })
+            .then((response) => {
+                if (response.status === 200) {
+                    user.value = { ...user.value, isAuthor: true}
+                }
+            })
+            .catch((error) => {
+                if(error.response.status === 404){ 
+                    user.value = { ...user.value, isAuthor: false}
+                }
+            })
         }
     }
 
 })
-
-let props = defineProps(['user']);
 
 
 </script>
