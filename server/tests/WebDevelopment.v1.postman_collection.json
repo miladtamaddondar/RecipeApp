@@ -576,6 +576,7 @@
 									"pm.test('Response to be a json file', () => {\r",
 									"    const response = pm.response.json();\r",
 									"    pm.collectionVariables.set('userId', response._id);\r",
+									"    pm.collectionVariables.set('x-access-token', response.token);\r",
 									"});"
 								],
 								"type": "text/javascript"
@@ -627,7 +628,13 @@
 					],
 					"request": {
 						"method": "GET",
-						"header": [],
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "{{x-access-token}}",
+								"type": "text"
+							}
+						],
 						"url": {
 							"raw": "{{baseURL}}/users/{{userId}}",
 							"host": [
@@ -1174,6 +1181,11 @@
 		{
 			"key": "recipeId2",
 			"value": ""
+		},
+		{
+			"key": "x-access-token",
+			"value": "",
+			"type": "string"
 		}
 	]
 }
