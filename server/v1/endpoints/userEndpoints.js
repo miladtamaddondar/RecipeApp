@@ -7,6 +7,7 @@ const { validateObjectId } = require('../../middlewares/ObjectIdMiddleware.js');
 const { authentication } = require('../../middlewares/authentication.js');
 const bcrypt = require('bcrypt');
 const asyncWrapper = require('../../middlewares/trycatchWrapper.js');
+const { Recipe } = require('../../models/RecipeModel.js');
 const router = express.Router();
 router.use(express.json());
 
@@ -21,9 +22,9 @@ router.get('/', asyncWrapper(async (req, res) => {
     
 }));
 
-router.get('/:id/favorite_recipes', [validateObjectId], asyncWrapper(async (req,res) =>{
+router.get('/:id/favorite_recipes', [authentication, validateObjectId], asyncWrapper(async (req,res) => {
 
-    let user = await User.findById(req.params.id);
+    let user = await User.findById(req.params.id).populate({path: 'favorite_recipes'});
 
     if (!user) return res.status(404).send({message: 'User with given id was not found'});
     
@@ -31,7 +32,26 @@ router.get('/:id/favorite_recipes', [validateObjectId], asyncWrapper(async (req,
     
     res.status(200).send(user.favorite_recipes);
 
-}))
+}));
+
+router.post('/:id/favorite_recipes', [authentication, validateObjectId], asyncWrapper(async (req, res) => {
+    let user = await User.findById(req.params.id).populate({path : 'favorite_recipes'});
+    if(!user) return res.status(404).json({message: 'User with given id was not found.'});
+
+    let newFavorite = await Recipe.findById(req.body.recipe);
+    if(!newFavorite) return res.status(404).json({message: 'Recipe with given id was not found.'});
+
+    user.favorite_recipes.forEach((recipe) => {
+        if(recipe._id ===  newFavorite._id) {
+            return res.status(409).json({message: 'Recipe is already in the favorite list'});
+        }
+    });
+
+    user.favorite_recipes.push(newFavorite._id);
+    let result = await user.save();
+
+    res.status(201).json(result);
+}));
 
 
 router.get('/:id', [authentication, validateObjectId], asyncWrapper(async (req, res) => {
