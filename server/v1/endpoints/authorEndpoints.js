@@ -79,7 +79,7 @@ router.get('/:id/published_recipes/:recipe_id', asyncWrapper(async (req, res) =>
     res.status(200).send(recipeWithLink);
 }));
 
-router.post('/:id/published_recipes', asyncWrapper(async (req, res) => {
+router.post('/:userId/published_recipes', [authentication ,validateObjectId], asyncWrapper(async (req, res) => {
 
     let author = await Author.findById(req.params.id);
     if(!author) return res.status(404).send({message: 'Author with given id was not found.'});

@@ -1,4 +1,4 @@
-let mongoose = require ('mongoose')
+let mongoose = require ('mongoose');
 let Joi = require('joi');
 
 let pictureSchema = new mongoose.Schema({ // it's been done to set the default path of pictures for all the pictures
@@ -7,20 +7,6 @@ let pictureSchema = new mongoose.Schema({ // it's been done to set the default p
         default: 'images/dish.png', // Default path for pictures
     },
 })
-
-let ratingSchema = new mongoose.Schema({
-    userID: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User', // Reference to the User model
-        required: true,
-    },
-    rating: { 
-        type: Number,
-        required: true,
-        min: 0, 
-        max: 5, 
-    }
-    })
 
 let recipeSchema = new mongoose.Schema({
 _id : {
@@ -34,11 +20,6 @@ name : {
 information : {
     type : String,
     required : true,
-},
-average_rating : { // needs to be changed 
-    type: Number,
-        min: 0,
-        max: 5,
 },
 nutrition_information : {
     type : String,
@@ -54,11 +35,9 @@ list_of_ingredients : [
         },
         quantity: {type: Number, required: true}
     }
-],
-ratings: [ratingSchema], 
+] 
 
 });
-
 
 const Recipe = mongoose.model('Recipe', recipeSchema);
 
