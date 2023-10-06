@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from './views/Home.vue'
 import SignAndLogIn from './views/SignAndLogIn.vue'
+import FavoriteRecipes from './views/FavoriteRecipes.vue'
 
 const routes = [
   {
@@ -12,6 +13,11 @@ const routes = [
     path: '/Login',
     name: 'Login',
     component: SignAndLogIn
+  },
+  {
+    path: '/favorites',
+    name: 'FavoriteRecipes',
+    component: FavoriteRecipes
   }
 ]
 

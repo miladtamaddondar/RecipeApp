@@ -27,7 +27,7 @@
                 <div class="menu-items text-center">
                     <li> <router-link :to= "{ name: 'Home' }"> Home </router-link> </li>
                     <!--Change this to favorite recipes page later on-->
-                    <li v-if="user.isLoggedIn"><router-link :to="{ name: 'Home'}"> Favorite recipes </router-link></li> 
+                    <li v-if="user.isLoggedIn"><router-link :to="{ name: 'FavoriteRecipes' }"> Favorite recipes </router-link></li> 
                     <!--Change this :to to AddRecipe leter-->
                     <li v-if="user.isAuthor"><router-link :to="{ name: 'Home' }"> Add a new recipe </router-link></li>
                     <li v-if="!user.isLoggedIn"> <router-link :to= "{ name: 'Login' }"> Login </router-link></li>
@@ -78,31 +78,40 @@ function logOut() {
 onMounted(async () => {
     const token = localStorage.getItem('x-access-token')
 
-    if(token){
-        const response = await Api.get('/v1/users/:id', {
-            headers: {
-                'x-access-token': token
-            }
-        })
-
-        if(response.status === 200){
-            user.value = { ...response.data, isLoggedIn: true };
-            // Check if recived user is also an author
-            Api.get('/v1/authors/:id', {
+    try{ 
+        if(token){
+            const response = await Api.get('/v1/users/:id', {
                 headers: {
                     'x-access-token': token
                 }
             })
-            .then((response) => {
-                if (response.status === 200) {
-                    user.value = { ...user.value, isAuthor: true}
-                }
-            })
-            .catch((error) => {
-                if(error.response.status === 404){ 
-                    user.value = { ...user.value, isAuthor: false}
-                }
-            })
+
+            if(response.status === 200){
+                user.value = { ...response.data, isLoggedIn: true };
+                // Check if recived user is also an author
+                Api.get('/v1/authors/:id', {
+                    headers: {
+                        'x-access-token': token
+                    }
+                })
+                .then((response) => {
+                    if (response.status === 200) {
+                        user.value = { ...user.value, isAuthor: true}
+                    }
+                })
+                .catch((error) => {
+                    if(error.response.status === 404){ 
+                        user.value = { ...user.value, isAuthor: false}
+                    }
+                })
+            }
+        }
+    }
+    catch(error) {
+        // if access token is expired or not verified for any other reason we log it we remove it from the uses's
+        // localStorage
+        if (error.response.status === 403 || error.response.status === 404) {
+            localStorage.removeItem('x-access-token')
         }
     }
 
