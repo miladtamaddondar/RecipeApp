@@ -18,8 +18,8 @@
               <label for="email">Email Address:</label>
               <input type="email" class="form-control" id="email" v-model="signupEmail">
             </div>
-            <button class="btn btn-primary mt-3" @click="$emit('sign-up', newUser)">Sign Up</button>
-            <button class="btn btn-secondary mt-3" @click="$emit('toggle-form')">Already have an account? Log in</button>
+            <button class="btn mt-3" @click="$emit('sign-up', newUser)">Sign Up</button>
+            <button class="btn mt-3" @click="$emit('toggle-form')">Already have an account? Log in</button>
           </div>
         </div>
       </div>
@@ -44,10 +44,26 @@ let newUser = computed(() => {
 </script>
 
 <style scoped>
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
+  border: 1px solid #d1d1d1;
+  box-shadow: 0 0 12px rgba(255, 111, 60, 0.9);
+}
 .btn {
-background-color: #007BFF; 
+background-color: #ff6f3c; 
 color: #fff; 
 margin-right: 10px; 
 margin-bottom: 10px; 
+}
+
+button {
+  background-color: #ff6f3c;
+  color: #f1f1f1;
+}
+
+button:hover {
+  background-color: #f1f1f1;
+  color: #ff6f3c;
+  border: 1px solid #ff6f3c;
 }
 </style>

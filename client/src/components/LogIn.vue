@@ -14,8 +14,8 @@
               <label for="loginPassword">Password:</label>
               <input type="password" class="form-control" id="loginPassword" v-model="loginPassword">
             </div>
-            <button class="btn btn-primary mt-3" @click="$emit('log-in', oldUser)">Log In</button>
-            <button class="btn btn-secondary mt-3" @click="$emit('toggle-form')">Don't have an account? Sign up</button>
+            <button class="btn mt-3" @click="$emit('log-in', oldUser)">Log In</button>
+            <button class="btn mt-3" @click="$emit('toggle-form')">Don't have an account? Sign up</button>
           </div>
         </div>
       </div>
@@ -38,11 +38,28 @@ let oldUser = computed(() => {
 </script>
 
 <style scoped>
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
+  border: 1px solid #d1d1d1;
+  box-shadow: 0 0 12px rgba(255, 111, 60, 0.9);
+}
+
 .btn {
-background-color: #007BFF; 
+background-color: #ff6f3c; 
 color: #fff; 
 margin-right: 10px; 
 margin-bottom: 10px; 
+}
+
+button {
+  background-color: #ff6f3c;
+  color: #f1f1f1;
+}
+
+button:hover {
+  background-color: #f1f1f1;
+  color: #ff6f3c;
+  border: 1px solid #ff6f3c;
 }
 </style>
 

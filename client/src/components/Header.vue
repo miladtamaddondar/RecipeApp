@@ -1,6 +1,6 @@
 <template>
     <div class="container-fluid">
-        <div class="row align-items-center justify-content-between" style="height: 90px; background-color: #28282B;">
+        <div class="row align-items-center justify-content-between" style="height: 90px; background-color: #155263;">
             <div class="col d-flex" @click="openMenu()">
                 <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="#f1f1f1" class="bi bi-list" viewBox="0 0 16 16">
                     <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
@@ -125,7 +125,7 @@ onMounted(async () => {
 #loginButton{
     padding: 0 8px 0px 2px; 
     margin: 0;
-    background-color: #28282B;
+    background-color: #155263;
     text-decoration: none;
     box-shadow: none;
 }
