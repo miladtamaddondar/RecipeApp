@@ -10,7 +10,7 @@
                 </div>
             </div>
         </div>
-        <div class="row justify-content-center mb-5" v-show="props.recipes.length > 1">
+        <div class="row justify-content-center mb-5" v-show="props.recipes.length > 10">
             <div class="col">
                 <button class="btn me-3" @click="goPreviousPage" :disabled="currentPage === 1">Previous page</button>
                 <button class="btn" @click="goNextPage" :disabled="lastIndex >= props.recipes.length">Next page</button>
@@ -49,6 +49,17 @@ function goPreviousPage(){
 
 <style scoped>
 
+button {
+  background-color: #ff6f3c;
+  color: #f1f1f1;
+}
+
+button:hover {
+  background-color: #f1f1f1;
+  color: #ff6f3c;
+  border: 1px solid #ff6f3c;
+}
+
 .recipesBox {
     display: flex;
     flex-direction: row;
@@ -58,6 +69,33 @@ function goPreviousPage(){
     border-top: 1px solid #d1d1d1;
     border-right: 1px solid #d1d1d1;
     border-radius: 5px;
+    box-shadow: 0 0 3px rgba(255, 111, 60, 1);
+    transition: background-color 0.3s ease, border-top 0.3s ease; /* Add a transition for border-top */
+    position: relative; /* Required for pseudo-element */
+}
+
+.recipesBox:hover {
+    background-color: #f1f1f1;
+    color: #155263;
+    border-top: 1px solid #ff6f3c; 
+}
+
+.recipesBox::before {
+    content: "";
+    position: absolute;
+    top: -1px; 
+    left: 0;
+    width: 100%;
+    height: 2px; 
+    background-color: #ff6f3c; 
+    transform: scaleX(0); 
+    transform-origin: right; 
+    transition: transform 0.3s ease; 
+}
+
+.recipesBox:hover::before {
+    transform: scaleX(1); /* Expand the overline on hover */
+    transform-origin: left; /* Animation origin from the left */
 }
 
 .photoBox img {
