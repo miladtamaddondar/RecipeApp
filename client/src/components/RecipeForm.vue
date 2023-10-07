@@ -38,8 +38,13 @@
                 <div>
                     <button class="btn w-100" @click="submitRecipe()"> submit </button>
                 </div>
-                <div> {{ ingredientWithQuantity }}</div>
-                <div> {{ newRecipe1 }}</div>
+            </div>
+            <div class="container mt-3">
+                <div class="row justify-content-center">
+                    <div v-if="showWarning" class="col-12 d-flex justify-content-center">
+                        <div class="warning"><i class="bi bi-dash-circle"></i><span class="ms-2">{{ warningMessage }}</span></div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -64,14 +69,8 @@ let recipeName = ref('')
 let recipeInfo = ref('')
 let recipeNutrition = ref('')
 
-let newRecipe1 = computed(() => {
-    return {
-        name: recipeName.value,
-        nutrition_information: recipeNutrition.value,
-        information: recipeInfo.value,
-        list_of_ingredients: ingredientWithQuantity.value
-    }
-})
+let showWarning = ref(false)
+let warningMessage = ref('')
 
 function createNewRecipeObject() {
   return {
@@ -86,6 +85,25 @@ async function submitRecipe() {
 
     let newRecipe = createNewRecipeObject()
 
+    if(newRecipe.list_of_ingredients.length < 1) {
+        showWarning.value = true
+        return warningMessage.value = 'Choose at least one ingredient.'
+    }
+
+    if(newRecipe.name.length < 1 || newRecipe.information.length < 1 || newRecipe.nutrition_information.length < 1) {
+        showWarning.value = true
+        return warningMessage.value = 'Fill in all the fields'
+    }
+
+    let hasInvalidQuantity = newRecipe.list_of_ingredients.some((ingredient) => {
+        return isNaN(ingredient.quantity);
+    });
+
+    if (hasInvalidQuantity) {
+        showWarning.value = true
+        return warningMessage.value = 'Fill in all the quantities'
+    }
+
     Api.post('/v1/authors/:userId/published_recipes', newRecipe, {
         headers: {
             'x-access-token': localStorage.getItem('x-access-token')
@@ -97,16 +115,24 @@ async function submitRecipe() {
         }
     })
     .catch((error) => {
+        if(error.response.status === 403) {
+            localStorage.removeItem('x-access-token')
+            router.push('Home')
+        }
         console.error(error)
     })
 }
 
-
-
-
 </script>
 
 <style scoped>
+.warning {
+  background-color: #f1f1f1;
+  color: #ff3232;
+  padding: 6px 10px 6px 10px;
+  border-radius: 10px;
+  border: 2px solid #28282B;
+}
 
 .span-styling {
     background-color: #ff6f3c;
