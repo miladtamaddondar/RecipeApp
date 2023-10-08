@@ -4,7 +4,7 @@
 		"name": "WebDevelopment.v1",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "27488675",
-		"_collection_link": "https://dark-meadow-938498.postman.co/workspace/84a6d51f-7fdd-4a58-8bda-93d6c04eaf3c/collection/27488675-6acc1cfd-e890-4cf1-994f-bef39d8b1eca?action=share&source=collection_link&creator=27488675"
+		"_collection_link": "https://dark-meadow-938498.postman.co/workspace/My-Workspace~84a6d51f-7fdd-4a58-8bda-93d6c04eaf3c/collection/27488675-6acc1cfd-e890-4cf1-994f-bef39d8b1eca?action=share&source=collection_link&creator=27488675"
 	},
 	"item": [
 		{
@@ -677,7 +677,13 @@
 					],
 					"request": {
 						"method": "PATCH",
-						"header": [],
+						"header": [
+							{
+								"key": "x-access-token",
+								"value": "{{x-access-token}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"email\": \"alternativeEmail@gmail.com\"\r\n}",

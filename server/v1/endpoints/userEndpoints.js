@@ -120,7 +120,7 @@ router.put('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
     res.status(200).send(user);
 }));
 
-router.patch('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
+router.patch('/:id', [authentication, validateObjectId], asyncWrapper(async (req, res) => {
     let user = await User.findById(req.params.id);
 
     if(!user) return res.status(404).send({message: 'user with given id was not found.'});
