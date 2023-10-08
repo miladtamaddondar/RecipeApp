@@ -42,7 +42,7 @@ router.post('/:id/favorite_recipes', [authentication, validateObjectId], asyncWr
     if(!newFavorite) return res.status(404).json({message: 'Recipe with given id was not found.'});
 
     user.favorite_recipes.forEach((recipe) => {
-        if(recipe._id ===  newFavorite._id) {
+        if(recipe._id.toHexString() ===  newFavorite._id.toHexString()) {
             return res.status(409).json({message: 'Recipe is already in the favorite list'});
         }
     });
@@ -53,6 +53,17 @@ router.post('/:id/favorite_recipes', [authentication, validateObjectId], asyncWr
     res.status(201).json(result);
 }));
 
+router.delete('/:id/favorite_recipes', [authentication, validateObjectId], asyncWrapper(async (req, res) => {
+
+    let user = await User.findById(req.params.id).populate({path: 'favorite_recipes'});
+    if(!user) return res.status(404).send({message: 'User with given id was not found'});
+
+    user.favorite_recipes = [];
+    
+    let result = await user.save();
+
+    res.status(200).json(result);
+}));
 
 router.get('/:id', [authentication, validateObjectId], asyncWrapper(async (req, res) => {
 
