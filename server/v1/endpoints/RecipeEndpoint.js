@@ -20,7 +20,7 @@ router.get ('/', asyncWrapper(async (req, res) => {
 
 router.get ('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
     
-    let recipe = await Recipe.findById(req.params.id)
+    let recipe = await Recipe.findById(req.params.id).populate('list_of_ingredients.ingredient', 'name')
    
     if (!recipe) res.status(404).res.send({message : 'the recipe with the given id was not found. '});
     

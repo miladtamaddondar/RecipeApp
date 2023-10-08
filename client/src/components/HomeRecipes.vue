@@ -3,7 +3,7 @@
         <div class="row justify-content-center">
             <div class="col-lg-8 col-md-12">
                 <div class="mb-3" v-for="recipe in shown_recieps" :key="recipe._id">
-                    <div class="recipesBox">
+                    <div class="recipesBox" @click="goToRecipe(recipe._id)">
                         <div class="photoBox"><img src="../front-end-images/food.jpg" alt="food"></div>
                         <div class="titleBox"><h5> {{ recipe.name }}</h5></div>
                     </div>
@@ -21,6 +21,7 @@
 
 <script setup> 
 import { computed, defineProps, ref } from 'vue'
+import router from '../router';
 
 let props = defineProps(['recipes'])
 //TODO: Paginatioin to be added.
@@ -42,6 +43,10 @@ function goPreviousPage(){
     if(currentPage.value > 1){
         currentPage.value--
     }
+}
+
+async function goToRecipe (recipeId) {
+    router.push(`recipes/${recipeId}`)
 }
 
 

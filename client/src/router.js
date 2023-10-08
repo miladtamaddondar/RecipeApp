@@ -3,6 +3,7 @@ import Home from './views/Home.vue'
 import SignAndLogIn from './views/SignAndLogIn.vue'
 import FavoriteRecipes from './views/FavoriteRecipes.vue'
 import NewRecipe from './views/NewRecipe.vue'
+import Recipe from './views/Recipe.vue'
 
 const routes = [
   {
@@ -24,6 +25,11 @@ const routes = [
     path: '/new_recipe',
     name: 'NewRecipe',
     component: NewRecipe
+  },
+  {
+    path: '/recipes/:id',
+    name: 'Recipe',
+    component: Recipe
   }
 ]
 
