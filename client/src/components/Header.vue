@@ -14,7 +14,16 @@
                     <!--Usr profile picture-->
                     <div v-if="user.isLoggedIn">
                         <a href="javascript:void(0)" @click="toggleDropdown" role="button"><img src="../front-end-images/blank-profile-picture.png" alt="user profile picture" style="height: 30px; width: 30px; border-radius: 50%;"></a>
-                        <div id="dropdown-content">
+                        <div id="dropdown-content" class="p-2">
+                            <div id="user-name-container">
+                                <label for="username" id="user-label">Username</label>
+                                <input type="text" id="username" class="input-styling" :disabled="!isEditing" :value="user.username"> 
+                                <button v-if="!isEditing" class="button-styling my-2" @click="editUsername" style="background-color: #155263; border: none;">Edit</button>
+                                <div v-else class="d-flex my-2">
+                                    <button class="button-styling me-1" @click="submitNewUsername" style="color: #50C878;"> <i class="bi bi-check-circle"></i> </button>
+                                    <button class="button-styling" @click="cancelEditing" style="color: red;"> <i class="bi bi-x-circle"></i> </button>
+                                </div>
+                            </div>
                             <li class="item-of-dropdown"><a href="javascript:void(0)" @click="logOut"> Log out </a></li>
                         </div>
                     </div>
@@ -45,6 +54,46 @@ import router from '../router';
 import { Api } from '../Api';
 
 const user = ref({isLoggedIn: false, isAuthor: false});
+
+const isEditing = ref(false)
+
+function editUsername() {
+    isEditing.value = true
+}
+
+function cancelEditing() {
+    isEditing.value = false
+}
+
+async function submitNewUsername() {
+    let newUsername = document.getElementById('username').value
+
+    if(newUsername.length < 3) {
+        return alert('Username must be at least 3 characters')
+    }
+
+    isEditing.value = false
+
+    Api.patch(`/v1/users/${user.value._id}`, {username: newUsername}, {
+        headers: {
+            'x-access-token': localStorage.getItem('x-access-token')
+        }
+    })
+    .then((response) => {
+        if(response.status === 200) {
+            user.value.username = response.data.username
+        }
+    })
+    .catch((error) => {
+        if(error.response.status === 404) {
+            console.log(error.response.data)
+        }
+        if(error.response.status === 403) {
+            localStorage.removeItem('x-access-token')
+            router.push('Home')
+        }
+    })
+}
 
 function openMenu() {
     document.getElementById("menu").style.visibility = "visible"  
@@ -122,6 +171,39 @@ onMounted(async () => {
 
 <style scoped>
 
+#user-label{ 
+    text-align: left;
+}
+
+.input-styling {
+    outline: none;
+    border: 1px solid #808080;
+    border-radius: 20px;
+    padding: 3px 4px 3px 4px;
+    background-color: #000000;
+    color: #f1f1f1;
+}
+
+
+.button-styling {
+    background-color: #000000;
+    border: 1px solid inherit;
+    border-radius: 20px;
+    padding: 2px;
+    color: #d1d1d1;
+    flex-grow: 1;
+    font-weight: bold;
+}
+.input-styling:disabled {
+    background-color: #808080;
+    color: #000000;
+}
+
+#user-name-container {
+    display: flex;
+    flex-direction: column;
+}
+
 #loginButton{
     padding: 0 8px 0px 2px; 
     margin: 0;
@@ -191,13 +273,12 @@ onMounted(async () => {
     color: #f1f1f1;
 }
 
-
 #dropdown-content {
     display: none;
     position: absolute;
     right: 1%;
     background-color: black;
-    min-width: 140px;
+    min-width: 180px;
     border: 1px solid #000000 ;
     border-radius: 20px;
     margin-top: 5px;
@@ -205,7 +286,5 @@ onMounted(async () => {
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
     z-index: 1;
 }
-
-
 
 </style>
