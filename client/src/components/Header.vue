@@ -39,6 +39,7 @@
                     <li v-if="user.isLoggedIn"><router-link :to="{ name: 'FavoriteRecipes' }"> Favorite recipes </router-link></li> 
                     <!--Change this :to to AddRecipe leter-->
                     <li v-if="user.isAuthor"><router-link :to="{ name: 'NewRecipe' }"> Add a new recipe </router-link></li>
+                    <li v-if="user.isLoggedIn"><router-link :to="{ name: 'ChangeInfo'}"> Change username and password </router-link></li>
                     <li v-if="!user.isLoggedIn"> <router-link :to= "{ name: 'Login' }"> Login </router-link></li>
                     <li v-else @click="logOut"> <router-link :to="{ name: 'Home'}">Log out</router-link></li>
                 </div>

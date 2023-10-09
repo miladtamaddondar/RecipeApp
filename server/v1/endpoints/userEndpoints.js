@@ -136,9 +136,7 @@ router.post('/',  asyncWrapper(async (req, res) => {
     res.status(201).json(savedUser);
 }));
 
-router.put('/:id', [validateObjectId], asyncWrapper(async (req, res) => {
-    let { error }  = validateUser(req.body);
-    if(error) return res.status(400).send({message: `Bad request: ${error.details[0].message}`});
+router.put('/:id', [authentication, validateObjectId], asyncWrapper(async (req, res) => {
     
     if(req.body.password) {
         const hashed = await bcrypt.hash(req.body.password, 10);
