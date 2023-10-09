@@ -25,12 +25,33 @@ let showWarning = ref(false)
 let warningMessage = ref('')
 let isLogin = ref(true)
 
-async function postNewUser(newUser) {
+async function postNewUser(newUser, signAsAuthor) {
   try {
     const response = await Api.post('/v1/users', newUser);
 
     if (response.status === 201) {
       localStorage.setItem('x-access-token', response.data.token);
+      // For users who want to be an author as well
+      if(signAsAuthor) {
+        Api.post('/v1/authors', {email: response.data.email})
+        .then((response) => {
+          if(response.status === 201) {
+            router.push( {name: 'Home'})
+          }
+        })
+        .catch((error) => {
+          if (error.response.status === 409) {
+            console.log('Author with given email already exists', error.response)
+          }
+          else if (error.response.status === 404) {
+            console.log(error.response)
+          }
+          else {
+            console.error(error)
+          }
+        })
+      }
+
       router.push({ name: 'Home' });
     } else if (response.status === 200) {
       showWarning.value = true;

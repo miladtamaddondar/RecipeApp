@@ -18,7 +18,11 @@
               <label for="email">Email Address:</label>
               <input type="email" class="form-control" id="email" v-model="signupEmail">
             </div>
-            <button class="btn mt-3" @click="$emit('sign-up', newUser)">Sign Up</button>
+            <div class="form-group mt-3">
+              <input type="checkbox" id="sign-as-author" v-model="signAsAuthor">
+              <label for="sign-as-author"> Sign up as an author </label>
+            </div>
+            <button class="btn mt-3" @click="$emit('sign-up', newUser, signAsAuthor)">Sign Up</button>
             <button class="btn mt-3" @click="$emit('toggle-form')">Already have an account? Log in</button>
           </div>
         </div>
@@ -33,6 +37,7 @@ import { ref, computed } from 'vue'
 const signupUsername = ref('')
 const signupPassword = ref('')
 const signupEmail = ref('')
+const signAsAuthor = ref(false)
 
 let newUser = computed(() => {
   return {
