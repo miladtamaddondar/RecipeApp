@@ -21,11 +21,18 @@ let recipes = ref([])
 let filteredRecipes = ref([]);
 
 onMounted(async () => {
-  const ingredientResponse  = await Api.get('/v1/ingredients')
+  try {
+    const ingredientResponse  = await Api.get('/v1/ingredients')
   ingredients.value = ingredientResponse.data
 
   const recipeResponse = await Api.get('/v1/recipes')
   recipes.value = recipeResponse.data
+    
+  } catch (error) {
+      console.log(error);
+      alert("server is unreachable");
+  }
+  
 }); 
 
 async function findRecipes(ingredients) {
