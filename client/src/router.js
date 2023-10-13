@@ -5,6 +5,7 @@ import FavoriteRecipes from './views/FavoriteRecipes.vue'
 import NewRecipe from './views/NewRecipe.vue'
 import Recipe from './views/Recipe.vue'
 import ChangeInfo from './views/ChangeInfo.vue'
+import invalidrouter from './views/invalidrouter.vue'
 
 const routes = [
   {
@@ -36,6 +37,11 @@ const routes = [
     path: '/change-info',
     name: 'ChangeInfo',
     component: ChangeInfo
+  },
+  {
+    path: '/:catchAll(.*)',
+    name: 'invalidrouter',
+    component: invalidrouter,
   }
 ]
 
