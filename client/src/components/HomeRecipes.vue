@@ -46,7 +46,7 @@ function goPreviousPage(){
 }
 
 async function goToRecipe (recipeId) {
-    router.push(`recipes/${recipeId}`)
+    router.push(`/recipes/${recipeId}`)
 }
 
 

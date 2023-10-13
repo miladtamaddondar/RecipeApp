@@ -36,7 +36,7 @@
                 <div class="menu-items text-center">
                     <li> <router-link :to= "{ name: 'Home' }"> Home </router-link> </li>
                     <!--Change this to favorite recipes page later on-->
-                    <li v-if="user.isLoggedIn"><router-link :to="{ name: 'FavoriteRecipes' }"> Favorite recipes </router-link></li> 
+                    <li v-if="user.isLoggedIn"><router-link :to="{path: user.favorite_recipes.href }"> Favorite recipes </router-link></li> 
                     <!--Change this :to to AddRecipe leter-->
                     <li v-if="user.isAuthor"><router-link :to="{ name: 'NewRecipe' }"> Add a new recipe </router-link></li>
                     <li v-if="user.isLoggedIn"><router-link :to="{ name: 'ChangeInfo'}"> Change username and password </router-link></li>
@@ -139,7 +139,7 @@ onMounted(async () => {
             if(response.status === 200){
                 user.value = { ...response.data, isLoggedIn: true };
                 // Check if recived user is also an author
-                Api.get('/v1/authors/:id', {
+                Api.get('/v1/authors/:userId', {
                     headers: {
                         'x-access-token': token
                     }

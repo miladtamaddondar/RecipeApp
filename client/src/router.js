@@ -18,7 +18,7 @@ const routes = [
     component: SignAndLogIn
   },
   {
-    path: '/favorites',
+    path: '/users/:id/favorite_recipes',
     name: 'FavoriteRecipes',
     component: FavoriteRecipes
   },
