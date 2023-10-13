@@ -63,7 +63,7 @@ async function postNewUser(newUser, signAsAuthor) {
     if (error.response) {
       if (error.response.status === 400) {
         showWarning.value = true;
-        warningMessage.value = 'Invalid password or email format';
+        warningMessage.value = 'Invalid password or email format : password must be at least 5 and username should be at least 3 characters';
       } else if (error.response.status === 500) {
         // Internal server error page
       }
