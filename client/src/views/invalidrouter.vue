@@ -1,11 +1,13 @@
 <template>
+  <Header></Header>
   <div class="error-container">
-    <h1 class="error-code">404</h1>
-    <h2 class="error-message">This page doesn't exist</h2>
+    <h1 class="code">404</h1>
+    <h2 class="message">This page doesn't exist</h2>
   </div>
 </template>
 
 <script setup>
+import Header from '../components/Header.vue'
 
 </script>
 
@@ -19,13 +21,13 @@
   background-color: #f8f8f8;
 }
 
-.error-code {
+.code {
   font-size: 3rem;
   color: #f44336; 
   margin-bottom: 10px;
 }
 
-.error-message {
+.message {
   font-size: 1.5rem;
   color: #333; 
 }
