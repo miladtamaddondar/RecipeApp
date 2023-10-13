@@ -1,7 +1,7 @@
 <template>
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-12 col-lg-4 col-md-4 col-sm-4"> <img class="img-fluid rounded" src="../front-end-images/food.jpg" alt="food picture"> </div>
+    <div class="container" style="background-color: #f5f5f5;">
+        <div class=" row justify-content-center">
+            <div class="col-12 col-lg-4 col-md-4 col-sm-4"> <img class="img-fluid rounded" src="../front-end-images/food.jpg" alt="food picture" style="margin-top: 3%;"> </div>
             <div class="col-12 col-lg-8 col-md-8 col-sm-8 mt-2">
                 <!--Recipe nutrition information-->
                 <div class="row justify-content-start">
