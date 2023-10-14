@@ -2,7 +2,14 @@
   <div>
     <Header></Header>
     <SearchBar :ingredients="ingredients" @find-recipes="findRecipes"/>
-    <HomeRecipes :recipes="filteredRecipes"/>
+    <HomeRecipes v-if="showRecipes" :recipes="filteredRecipes"/>
+    <div v-else class="container-fluid mt-3">
+      <div class="row justify-content-center">
+        <div class="col d-flex justify-content-center">
+          <div class="warning"><h5>No Recipes was found based on your ingredients</h5></div>
+        </div>
+      </div>
+    </div>
   </div> 
 </template>
 
@@ -18,6 +25,7 @@ import HomeRecipes from '../components/HomeRecipes.vue'
 
 let ingredients = ref([])
 let recipes = ref([])
+let showRecipes = ref(true)
 
 let filteredRecipes = ref([]);
 
@@ -60,12 +68,19 @@ async function findRecipes(ingredients) {
   })
 
   filteredRecipes.value = foundRecipes;
+  filteredRecipes.value.length > 0 ? showRecipes.value = true: showRecipes.value = false; 
 }
 
 </script>
 
 <style>
-.btn_message {
-  margin-bottom: 1em
+
+.warning {
+  background-color: #f1f1f1;
+  color: #ff3232;
+  padding: 6px 10px 6px 10px;
+  border-radius: 10px;
+  border: 2px solid #28282B;
 }
+
 </style>
