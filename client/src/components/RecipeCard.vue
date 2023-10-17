@@ -21,7 +21,7 @@
                     <div class="col-12">
                         <div class="myContainer"> <h4>List of ingredients</h4> </div>
                         <div id="ingredients">
-                            <li v-for="ingredient in recipe.list_of_ingredients">{{ ingredient.ingredient.name }}</li>
+                            <li class="ms-4" v-for="ingredient in recipe.list_of_ingredients"><span>{{ ingredient.ingredient.name }}</span> <span>{{ ingredient.quantity }}</span> <span>{{ ingredient.ingredient.unit_of_measurement }}</span></li>
                         </div>
                     </div>
                 </div>
